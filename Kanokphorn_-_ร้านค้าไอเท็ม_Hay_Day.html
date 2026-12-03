@@ -1,0 +1,920 @@
+<!DOCTYPE html>
+<html lang="th">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Kanokphorn - ร้านค้าไอเท็ม Hay Day</title>
+<style>
+:root{--bg:#F6EBC3;--card:#fffdf5;--ink:#2f2a1e;--mut:#6f6a55;--pri:#8FBFE3;--pri2:#2f6f9f;--acc:#8FBFE3;--line:#e2d4a0;--sh:rgba(60,50,20,.15);box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--bg:#1c2330;--card:#273040;--ink:#F6EBC3;--mut:#b4ae92;--pri2:#8FBFE3;--line:#3a465a;--sh:rgba(0,0,0,.4)}}
+:root[data-theme="dark"]{--bg:#1c2330;--card:#273040;--ink:#F6EBC3;--mut:#b4ae92;--pri2:#8FBFE3;--line:#3a465a;--sh:rgba(0,0,0,.4)}
+*{box-sizing:border-box}html{scroll-padding-top:env(safe-area-inset-top,0px)}
+body{margin:0;background:var(--bg);color:var(--ink);font-family:"Noto Sans Thai","Sarabun",system-ui,sans-serif;padding-bottom:110px}
+header{text-align:center;padding:28px 12px 10px;background:linear-gradient(var(--pri),var(--bg));position:relative}
+.logo{font-size:44px}h1{margin:0;font-size:30px;letter-spacing:2px;color:var(--pri2);text-shadow:0 2px 0 #fff8}
+.slogan{color:var(--mut);margin:2px 0 8px}.on{display:inline-block;background:#fff9;color:#1f2d3a;border-radius:99px;padding:3px 14px;font-size:12px;font-weight:700}
+.news{background:var(--acc);color:#1f2d3a;overflow:hidden;white-space:nowrap;padding:6px 0;font-weight:600}
+.news span{display:inline-block;padding-left:100%;animation:mq 18s linear infinite}@keyframes mq{to{transform:translateX(-100%)}}
+nav{display:flex;gap:8px;overflow-x:auto;padding:12px;position:sticky;top:env(safe-area-inset-top,0px);background:var(--bg);z-index:5}
+nav button{flex:none;border:2px solid var(--line);background:var(--card);color:var(--ink);padding:8px 14px;border-radius:12px;font:inherit;font-weight:600;cursor:pointer;transition:.15s}
+nav button.act{background:var(--pri);color:#1f2d3a;border-color:var(--pri2)}
+.tools{display:flex;gap:8px;padding:0 12px 8px;flex-wrap:wrap;max-width:1100px;margin:auto}
+.tools input,.tools select{flex:1;min-width:140px;padding:9px 12px;border-radius:10px;border:2px solid var(--line);background:var(--card);color:var(--ink);font:inherit}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(130px,1fr));gap:14px 10px;padding:6px 12px;max-width:1100px;margin:auto}
+.it{background:var(--card);border:3px solid var(--line);border-radius:14px;padding:8px 6px;text-align:center;box-shadow:0 3px 0 var(--sh);position:relative;transition:.15s}
+.it.has{border-color:var(--pri);background:color-mix(in srgb,var(--pri) 10%,var(--card))}
+.it.oos{opacity:0.65;background:color-mix(in srgb,var(--mut) 12%,var(--card));border-color:var(--mut)}
+.it.oos .ic,.it.oos .nm,.it.oos .pr,.it.oos .cost{filter:grayscale(100%);opacity:0.6}
+.it.oos .q button{background:var(--mut);color:#fff;opacity:0.4;cursor:not-allowed}
+.oos-tag{display:inline-block;background:#e53935;color:#fff;font-size:11px;font-weight:700;padding:2px 8px;border-radius:99px;margin-top:4px}
+.lv{position:absolute;top:-9px;left:-6px;background:#1e88e5;color:#fff;font-size:11px;font-weight:700;border-radius:8px;padding:1px 7px}
+.edit-badge{position:absolute;top:-9px;right:-6px;background:#ff9800;color:#fff;border:none;font-size:12px;font-weight:700;border-radius:8px;padding:2px 7px;cursor:pointer;box-shadow:0 2px 4px rgba(0,0,0,.2);z-index:2}
+.edit-badge:hover{background:#f57c00;transform:scale(1.05)}
+.ic{font-size:40px;line-height:1.2;min-height:48px;display:flex;align-items:center;justify-content:center}.nm{font-size:13px;font-weight:600;min-height:34px;display:flex;align-items:center;justify-content:center}.pr{font-size:12px;color:var(--mut)}
+.q{display:flex;align-items:center;justify-content:center;gap:6px;margin-top:6px}
+.q button{width:28px;height:28px;border-radius:50%;border:0;background:var(--pri);color:#1f2d3a;font-size:18px;font-weight:700;cursor:pointer}
+.q b{min-width:26px}
+.big{display:grid;grid-template-columns:repeat(auto-fill,minmax(200px,1fr));gap:14px}
+.big .ic{font-size:54px}.big .nm{font-size:15px}.cost{font-size:18px;font-weight:800;color:var(--pri2);margin-top:4px}
+.big .tg{background:var(--acc);color:#1f2d3a;font-size:11px;border-radius:8px;padding:1px 8px;display:inline-block}
+.wide{max-width:1100px;margin:auto;padding:0 12px}
+.bar{position:fixed;left:0;right:0;bottom:0;background:var(--card);border-top:3px solid var(--pri);padding:10px 14px calc(10px + env(safe-area-inset-bottom,0px));display:flex;align-items:center;gap:10px;z-index:9;box-shadow:0 -4px 12px var(--sh)}
+.bar .sm{flex:1;font-size:13px;color:var(--mut)}.bar .tot{font-size:20px;font-weight:800;color:var(--ink)}
+.btn{border:0;border-radius:12px;padding:10px 15px;font:inherit;font-weight:700;cursor:pointer;color:#1f2d3a;background:var(--pri);transition:.15s}
+.btn:hover{filter:brightness(1.05)}
+.btn.g{background:var(--line);color:var(--ink)}.btn.r{background:#e53935;color:#fff}.btn.w{background:#ff9800;color:#fff}.btn.sm-btn{padding:6px 10px;font-size:13px;border-radius:8px}
+.mask{position:fixed;inset:0;background:#0009;display:none;align-items:center;justify-content:center;z-index:20;padding:14px;backdrop-filter:blur(2px)}
+.mask.show{display:flex}.box{background:var(--card);border-radius:18px;padding:18px;width:100%;max-width:500px;max-height:88vh;overflow:auto;box-shadow:0 10px 30px rgba(0,0,0,.3)}
+.row{display:flex;justify-content:space-between;align-items:center;gap:8px;padding:8px 0;border-bottom:1px dashed var(--line);font-size:14px}
+.box h3{margin:0 0 10px;display:flex;align-items:center;justify-content:space-between}.box textarea{width:100%;height:130px;border-radius:10px;border:2px solid var(--line);background:var(--bg);color:var(--ink);padding:8px;font:13px monospace}
+.ok{text-align:center;font-size:64px;animation:pop .6s}@keyframes pop{0%{transform:scale(0)}70%{transform:scale(1.3)}100%{transform:scale(1)}}
+footer{text-align:center;color:var(--mut);font-size:13px;padding:20px}
+.empty{text-align:center;color:var(--mut);padding:30px;grid-column:1/-1}
+.cn{margin-top:5px;font-size:12px;font-weight:700;color:var(--pri2)}.cn.bad{color:#e53935}.bd{background:var(--acc);color:#1f2d3a;border-radius:99px;padding:0 7px;font-size:12px}nav button.act .bd{background:#fff}
+#toast{position:fixed;left:50%;bottom:96px;transform:translateX(-50%) translateY(20px);background:#222;color:#fff;padding:10px 18px;border-radius:99px;font-size:14px;opacity:0;pointer-events:none;transition:.25s;z-index:40;max-width:90%;text-align:center;box-shadow:0 4px 12px rgba(0,0,0,.3)}#toast.show{opacity:1;transform:translateX(-50%)}
+.fm{display:flex;flex-direction:column;gap:8px;margin:10px 0}.fm input,.fm select{padding:9px 11px;border-radius:10px;border:2px solid var(--line);background:var(--bg);color:var(--ink);font:inherit}.fm label{font-size:13px;font-weight:700}
+.fab{position:fixed;right:14px;top:calc(12px + env(safe-area-inset-top,0px));z-index:12;border:0;border-radius:99px;padding:8px 14px;background:var(--card);border:2px solid var(--line);color:var(--ink);font:inherit;font-weight:700;cursor:pointer;box-shadow:0 2px 8px var(--sh);display:flex;align-items:center;gap:5px;transition:transform .3s ease,opacity .3s ease}
+.fab.hide-top{transform:translateY(-80px);opacity:0;pointer-events:none}
+.fab.admin-btn{left:14px;right:auto;background:#ff9800;color:#fff;border-color:#e65100}
+.fab.admin-btn.logged{background:#2e7d32;border-color:#1b5e20}
+.ad-card{background:var(--bg);border:1.5px solid var(--line);border-radius:12px;padding:10px;margin-bottom:8px;display:flex;flex-direction:column;gap:8px}
+.ad-row{display:flex;gap:6px;align-items:center;flex-wrap:wrap}
+.ad-row input{padding:6px 8px;border-radius:8px;border:1.5px solid var(--line);background:var(--card);color:var(--ink);font:inherit;font-size:13px}
+.tabs-ad{display:flex;gap:6px;margin-bottom:12px;border-bottom:2px solid var(--line);padding-bottom:8px}
+.tabs-ad button{flex:1;padding:8px;border-radius:8px;border:none;background:var(--bg);color:var(--ink);font-weight:700;cursor:pointer}
+.tabs-ad button.act{background:var(--pri);color:#1f2d3a}
+</style>
+</head>
+<body>
+<header>
+  <div class="logo">🌾</div>
+  <h1>Kanokphorn</h1>
+  <p class="slogan" id="shop-slogan">ร้านขายสินค้าเกม HAYDAY ส่งไว ปลอดภัย ใช้งานง่าย</p>
+  <span class="on" id="st">● ONLINE</span>
+</header>
+<div class="news"><span id="shop-news">📢 บริการไว...ใส่ใจทุกออเดอร์จ้า — สั่งขั้นต่ำ 5 ชิ้นต่อรายการ</span></div>
+<nav id="tabs"></nav>
+<div class="tools" id="tools"></div>
+<main id="main"></main>
+<footer>© Kanokphorn — Hay Day Item Store · <a href="#admin" style="color:inherit;font-weight:700" onclick="adminEntry();return false">เข้าสู่ระบบแอดมิน</a></footer>
+
+<div class="bar">
+  <div class="sm">
+    <div id="cnt">0 ชิ้น</div>
+    <div id="minmsg">⚠️ สั่งซื้อขั้นต่ำ 5 ชิ้นต่อรายการ</div>
+  </div>
+  <div class="tot" id="tot">0 ฿</div>
+  <button class="btn g" onclick="openCart()">รายการสั่งซื้อ</button>
+  <button class="btn" onclick="openCart()">ยืนยัน</button>
+</div>
+
+<!-- ปุ่มลอยด้านบน -->
+<button class="fab admin-btn" id="adb" onclick="adminEntry()">⚙️ แอดมิน</button>
+<button class="fab" id="th" onclick="toggleTheme()">🌓</button>
+<audio id="bg" loop></audio>
+<button class="fab" id="mus" style="display:none;right:68px" onclick="const b=$('bg');b.paused?b.play():b.pause()">🎵</button>
+
+<!-- ข้อมูลตั้งค่าร้านค้า -->
+<script id="cfg" type="application/json">{"pass":"100950","open":true,"music":"","pay":"","news":"📢 บริการไว...ใส่ใจทุกออเดอร์จ้า — สั่งขั้นต่ำ 5 ชิ้นต่อรายการ","customData":null}</script>
+
+<div id="toast"></div>
+<div class="mask" id="m"><div class="box" id="mb"></div></div>
+
+<script type="module">
+import { initializeApp } from "https://www.gstatic.com/firebasejs/11.6.1/firebase-app.js";
+import { getAuth, signInAnonymously, signInWithCustomToken } from "https://www.gstatic.com/firebasejs/11.6.1/firebase-auth.js";
+import { getFirestore, doc, setDoc, onSnapshot } from "https://www.gstatic.com/firebasejs/11.6.1/firebase-firestore.js";
+
+const firebaseConfig = {
+  apiKey: "AIzaSyCeamklH_hqnYPPFVv7eQdtQQOlqJ4LoIU",
+  authDomain: "rakgay-6cca8.firebaseapp.com",
+  projectId: "rakgay-6cca8",
+  storageBucket: "rakgay-6cca8.firebasestorage.app",
+  messagingSenderId: "914075434438",
+  appId: "1:914075434438:web:7db3619cfffc4911ea06c7",
+  measurementId: "G-207CPNQ94Q"
+};
+
+const app = initializeApp(firebaseConfig);
+const auth = getAuth(app);
+const db = getFirestore(app);
+const appId = typeof __app_id !== 'undefined' ? __app_id : 'rakgay-6cca8';
+
+window.cloudSync = {
+  ready: false,
+  save: async (cfgObj) => {
+    if (!auth.currentUser) return;
+    try {
+      const storeRef = doc(db, 'artifacts', appId, 'public', 'data', 'store_settings', 'main');
+      await setDoc(storeRef, { payload: JSON.stringify(cfgObj), updatedAt: Date.now() });
+    } catch (e) {
+      console.error("Cloud save error:", e);
+      if (typeof window.toast === 'function') window.toast("⚠️ บันทึกลงฐานข้อมูลไม่สำเร็จ");
+    }
+  }
+};
+
+(async () => {
+  try {
+    if (typeof __initial_auth_token !== 'undefined' && __initial_auth_token) {
+      await signInWithCustomToken(auth, __initial_auth_token);
+    } else {
+      await signInAnonymously(auth);
+    }
+    window.cloudSync.ready = true;
+    const storeRef = doc(db, 'artifacts', appId, 'public', 'data', 'store_settings', 'main');
+    onSnapshot(storeRef, (snap) => {
+      if (snap.exists() && snap.data().payload) {
+        try {
+          const remoteCfg = JSON.parse(snap.data().payload);
+          if (typeof window.applyRemoteConfig === 'function') {
+            window.applyRemoteConfig(remoteCfg);
+          }
+        } catch (err) {
+          console.error("Parse remote config error:", err);
+        }
+      }
+    }, (error) => {
+      console.error("Snapshot error:", error);
+    });
+  } catch (err) {
+    console.error("Auth error:", err);
+  }
+})();
+</script>
+
+<script>
+const SRC = document.documentElement.outerHTML;
+const MIN = 5;
+const mk = (a) => a.map(([n,l,i,p]) => ({n,l,i,p}));
+
+// รายการสินค้าเริ่มต้น
+const ALL = "เลื่อย|ขวาน|ไดนาไมต์|สลักเกลียว|แผ่นไม้|เทปกาว|สกรู|แผ่นไม้ตกแต่ง|ตะปู|ขนมปัง|พลั่ว|ถังทีเอ็นที|ครีม|ขนมปังข้าวโพด|น้ำตาลทรายแดง|ข้าวโพดคั่ว|เนย|แพนเค้ก|คุกกี้|เบคอนและไข่|ชีส|น้ำตาลทรายขาว|พายแครอท|พายฟักทอง|ข้าวโพดคั่วเนย|เสื้อสเวตเตอร์|น้ำเชื่อม|แฮมเบอร์เกอร์|พายเบคอน|ผ้าฝ้าย|มัฟฟินราสเบอร์รี|หมวกไหมพรมสีน้ำเงิน|เสื้อเชิ้ตผ้าฝ้าย|เสื้อสเวตเตอร์สีน้ำเงิน|กางเกงหนังสัตว์|เค้กแครอท|ค้อนหัวโต|หลักปักเขต|โฉนดที่ดิน|เค้กครีม|เค้กเบอร์รีแดง|ชีสเค้ก|แท่งเงิน|ข้าวโพดคั่วพริก|ชุดเดรสสีม่วง|แท่งทองคำ|แท่งแพลทินัม|มัฟฟินแบล็กเบอร์รี|น้ำแครอท|เบอร์เกอร์ปลา|เนื้อปลาแล่|พายแอปเปิล|พายปลา|น้ำแอปเปิล|ไอศกรีมวานิลลา|มะเขือเทศอบ|น้ำเชอร์รี|น้ำมะเขือเทศ|น้ำเบอร์รี|ชีสเค้กบลูเบอร์รี|พิซซ่า|ชีสนมแพะ|ถ่านหินบริสุทธิ์|ไอศกรีมแท่งเชอร์รี|อีเต้อ|มันฝรั่งอบ|เค้กสตรอว์เบอร์รี|แยมแอปเปิล|อาหารอบหม้อดิน|เค้กช็อกโกแลต|แยมราสเบอร์รี|พิซซ่ารสเผ็ด|แยมแบล็กเบอร์รี|เค้กมันฝรั่งเฟต้า|แยมเชอร์รี|กำไลข้อมือ|ขนมปังมันฝรั่ง|ไอศกรีมช็อกโกแลต|สร้อยคอ|น้ำผึ้ง|พายคนเลี้ยงแกะ|ข้าวโพดคั่วน้ำผึ้ง|แหวนเพชร|ปลาและมันฝรั่งทอด|กำไลเหล็ก|เค้กแอปเปิลน้ำผึ้ง|เอสเปรสโซ|ลาเต้|ข้าวโพดคั่วช็อกโกแลต|หางล็อบสเตอร์|พิซซ่าทะเลรวม|มอคค่า|แผ่นประคบผ่อนคลาย|มอคค่าราสเบอร์รี|ซุปล็อบสเตอร์|ช็อกโกแลตร้อน|ซุปมะเขือเทศ|ล็อบสเตอร์เสียบไม้|ผ้าพันคอสีแดง|ขี้ผึ้ง|เทียนหอมสตรอว์เบอร์รี|คีชหน่อไม้ฝรั่ง|ซุปฟักทอง|ช่อดอกไม้สไตล์ชนบท|ไอศกรีมงา|แยมสตรอว์เบอร์รี|ขนเป็ด|หมอน|ซุปหน่อไม้ฝรั่ง|แอปเปิลเคลือบคาราเมล|น้ำสับปะรด|เทียนหอมราสเบอร์รี|ทอฟฟี่|ซุปปลา|เค้กแฟนซี|ช็อกโกแลต|ซีอิ๊ว|ซูชิโรล|อมยิ้ม|สลัดเฟต้า|ผ้าห่ม|ซูชิล็อบสเตอร์|ขนมปังกระเทียม|เยลลีถั่ว|น้ำมันมะกอก|เบเกิลผัก|คาราเมลลาเต้|มายองเนส|สลัดเบคอนผักกาดและมะเขือเทศ|ถั่วลิสงเคลือบน้ำผึ้ง|ซูชิไข่|ขนมธัญพืชรวม|สลัดอาหารทะเล|สมูทตีเบอร์รี|พายช็อกโกแลต|ซุปกะหล่ำปลี|เค้กสับปะรด|ช่อดอกไม้สีสดใส|ขนมปังปิ้งเบคอน|ดิปมะกอก|ครีมเลมอน|แซนด์วิชไข่|สมูทตีสีเขียว|พายเลมอน|หน่อไม้ฝรั่งย่าง|สลัดพาสต้า|พาสต้าสด|หัวหอมย่าง|มิลค์เชกเนยถั่ว|เค้กเลมอน|น้ำมันหอมระเหยเลมอน|ข้าวผัด|ซอสมะเขือเทศ|ขนมปังหน้าเนยน้ำผึ้ง|สมูทตีโยเกิร์ต|สมูทตีแตงกวา|หมวกทรงระฆัง|ชัทนีย์บลูเบอร์รี|แซนด์วิชเนยถั่วและแยม|ผ้าคลุมไหล่ลายดอกไม้|น้ำส้ม|ผักฤดูหนาว|ซุปหัวหอม|เทียนหอมเลมอน|หมวกทรงสูง|น็อกคี|ช่อดอกไม้อันสง่างาม|ซุปก๋วยเตี๋ยว|เส้นก๋วยเตี๋ยวข้าว|แยมส้มมาร์มาเลด|ถาดผักรวม|หมวกกันแดด|ลาซานญ่าผัก|น้ำมันหอมระเหยคาโมมายล์|สลัดกะหล่ำปลี|สายไหม|ฮอตดอก|สลัดบีทรูท|ทาร์ตพีช|โดนัทธรรมดา|ซูชิโรลขนาดใหญ่|ฮอตดอกเต้าหู้|ไข่เจียวหลากสี|ซอสซัลซ่า|ทาโก้|ขนมงาแท่ง|อัฟโฟกาโต้|ซอร์เบตส้ม|ซุปมันฝรั่ง|ปอเปี๊ยะสด|คอร์นดอก|ปลารสเผ็ด|โดนัทเคลือบน้ำตาล|แยมพีช|ไข่เจียวชีส|แซนด์วิชแตงกวา|พาสต้าล็อบสเตอร์|ทาโก้ปลา|พริกหยวกยัดไส้|น้ำมันหอมระเหยขิง|ไข่เจียวฤดูใบไม้ผลิ|ฮอตดอกหัวหอม|ชาเขียว|ฟองดูว์ช็อกโกแลต|ซุปพริกหวาน|ชานม|โดนัทกรอบ|สลัดผลไม้|เคซาดีญา|ไอศกรีมพีช|ข้าวไข่เจียว|พาสต้าคาร์โบนารา|พาสต้าบรอกโคลี|ชาน้ำผึ้ง|สบู่น้ำผึ้ง|โลชั่นเลมอน|เทียนหอมหลากสี|น้ำองุ่น|สลัดฤดูร้อน|แซนด์วิชหัวหอมชีส|ไอศกรีมมินต์|แยมองุ่น|น้ำมันหอมระเหยมินต์|ฟองดูว์เบคอน|ก๋วยเตี๋ยวราดซอสถั่ว|คุกกี้ขิง|โดนัทครีม|มงกุฎดอกไม้|ชาเลมอน|เฟรนช์ฟรายส์เบคอน|ซุปบรอกโคลี|ไข่เจียวมันฝรั่ง|พาสต้ารสเผ็ด|นาโชส์|โดนัทเบคอน|น้ำเสาวรส|ลาเต้กล้วยเย็น|สมูทตีรวมรส|ชาแอปเปิลขิง|สลัดเห็ด|ผัดเต้าหู้|เค้กผลไม้|ชาส้ม|มะเขือม่วงย่าง|ช่อดอกไม้ลูกกวาด|ขนมปังกล้วย|พายชิ้นเล็ก|ฟองดูว์ชีส|ผักดอง|ช่อดอกไม้วันเกิด|พายเสาวรส|น้ำแตงโม|ขนมปังปิ้งชีสนมแพะ|ชาเย็น|สมูทตีงาดำ|สบู่ขัดผิว|โดนัทสอดไส้|ช่อดอกไม้อ่อนโยน|แพนเค้กกล้วย|กาชงชา|แยมพลัม|โรลช็อกโกแลต|ปลากระป๋อง|ฮุมมูส|เทียนหอมลายดอกไม้|ปลาเสียบไม้|แยมเสาวรส|ต้นไม้ในกระถาง|บานานาสปลิต|พายอบเห็ด|น้ำมะม่วง|ชามินต์|พริกชุบแป้งทอด|กิมจิ|ฟาลาเฟล|จี้ดอกไม้|มะเขือม่วงอบชีส|มาส์กหน้าน้ำผึ้ง|แก้วดินเผา|ฟัดจ์เข้มข้น|ช็อกโกแลตบาร์ทอด|น้ำสลัดรสเปรี้ยว|ฟองดูว์ทรอปิคอล|สมูทตีโกโก้|ชาคาโมมายล์|พาสต้าเห็ด|มาการอง|ผลไม้อบแห้ง|ฟัดจ์มินต์|ไอศกรีมมะพร้าว|สมูทตีพลัม|ซาโมซ่า|โยเกิร์ตธรรมชาติ|ซุปเห็ด|ฟัดจ์พริก|สมูทตีทรอปิคอล|น้ำฝรั่ง|ซอสผลไม้ฝรั่ง|โยเกิร์ตสตรอว์เบอร์รี|ช่อดอกไม้ผัก|สตูถั่วลูกไก่|ซอร์เบตผลไม้|ชาทับทิม|ฟัดจ์เลมอน|เค้กทับทิม|แรปฮุมมูส|โยเกิร์ตทรอปิคอล|สตูพริก|คัพเค้กธรรมดา|คัพเค้กฝรั่ง|ข้าวปั้น|เครื่องกระจายกลิ่นหอมสดชื่น|ฟัดจ์ถั่วลิสง|สตูฤดูหนาว|คัพเค้กทรอปิคอล|น้ำหอมกลิ่นสดชื่น|คัพเค้กคุกกี้|วาฟเฟิลธรรมดา|วาฟเฟิลเบอร์รี|เครื่องกระจายกลิ่นหอมผ่อนคลาย|สลัดส้ม|วาฟเฟิลช็อกโกแลต|วาฟเฟิลบลูเบอร์รี".split("|");
+const TOOL = new Set("เลื่อย|ขวาน|พลั่ว|ไดนาไมต์|ถังทีเอ็นที|อีเต้อ".split("|"));
+const MAT = new Set("ครีม|น้ำตาลทรายแดง|เนย|ชีส|น้ำตาลทรายขาว|น้ำเชื่อม|ผ้าฝ้าย|น้ำผึ้ง|เนื้อปลาแล่|ถ่านหินบริสุทธิ์|ชีสนมแพะ|ขี้ผึ้ง|ขนเป็ด|ซีอิ๊ว|น้ำมันมะกอก|มายองเนส|ซอสมะเขือเทศ|ซอสซัลซ่า|เส้นก๋วยเตี๋ยวข้าว|พาสต้าสด|แท่งเงิน|แท่งทองคำ|แท่งแพลทินัม".split("|"));
+const DROP = new Set("สลักเกลียว|แผ่นไม้|เทปกาว|สกรู|แผ่นไม้ตกแต่ง|ตะปู|ค้อนหัวโต|หลักปักเขต|โฉนดที่ดิน".split("|"));
+const mkI = (a,i) => a.map(n => ({n, i, p:1}));
+const SN = mkI(ALL.filter(n => !TOOL.has(n) && !MAT.has(n) && !DROP.has(n)), "🍰");
+
+const DEFAULT_DATA = {
+  snack: SN,
+  mat: mkI(ALL.filter(n => MAT.has(n)), "🧈"),
+  tool: mkI(ALL.filter(n => TOOL.has(n)), "🪓"),
+  coin: [
+    ["เลเวล 40+", "1,000,000", 20]
+  ].map(([n, a, p]) => ({n: n + " · " + a + " เหรียญ", i: "🪙", p: p, tag: a + " เหรียญ"})),
+  up: mk([
+    ["โรงนา",0,"🏚️",30],
+    ["ยุ้งฉาง",0,"🏠",30],
+    ["ขยายที่ดิน",0,"🗺️",40]
+  ])
+};
+
+// โหลดการตั้งค่าและข้อมูลเริ่มต้น
+let CFG = JSON.parse(document.getElementById("cfg").textContent);
+let DATA = CFG.customData ? CFG.customData : JSON.parse(JSON.stringify(DEFAULT_DATA));
+
+// รับข้อมูลที่อัปเดตเรียลไทม์จากฐานข้อมูลคลาวด์
+window.applyRemoteConfig = function(remoteCfg) {
+  CFG = { ...CFG, ...remoteCfg };
+  DATA = CFG.customData ? CFG.customData : JSON.parse(JSON.stringify(DEFAULT_DATA));
+  applyShopConfig();
+  tabs();
+  grid();
+  sum();
+};
+
+const TABS = [
+  ["snack","🍰 ขนม"],
+  ["mat","🧈 วัตถุดิบ"],
+  ["tool","💣 อุปกรณ์ทำลายล้าง"],
+  ["coin","🪙 เหรียญ"],
+  ["up","⬆️ ของอัพ"]
+];
+
+let tab = "snack", q = "", cart = {}, disc = 0, dcode = "";
+let cust = {name:"", ch:"LINE", contact:"", tag:""};
+let isAdmin = false; // สถานะล็อกอินแอดมิน
+let adminPanelTab = "items"; // แท็บในหน้าแอดมิน (items / settings)
+let adminCatTab = "snack"; // หมวดหมู่สินค้าที่แอดมินกำลังแก้ไข
+let adminSearch = "";
+
+const $ = id => document.getElementById(id);
+const esc = s => String(s ?? "").replace(/[&<>"']/g, c => ({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
+const ic = x => x.img ? `<img src="${esc(x.img)}" alt="" style="width:46px;height:46px;object-fit:contain;border-radius:8px">` : esc(x.i || "📦");
+const G = t => ["snack","mat","tool"].includes(t);
+const key = (t,i) => t + ":" + i;
+const fmt = n => (Math.round(n*100)/100).toLocaleString("th-TH");
+const cnt = n => n ? `<div class="cn ${G(tab) && n < MIN ? "bad" : ""}">เลือกแล้ว ${n} ชิ้น${G(tab) && n < MIN ? " (ขั้นต่ำ "+MIN+")" : ""}</div>` : "";
+const tc = k => Object.entries(cart).filter(([a]) => a.startsWith(k+":")).reduce((a,[,n]) => a + n, 0);
+
+let tt_;
+function toast(m) {
+  const t = $("toast");
+  t.textContent = m;
+  t.classList.add("show");
+  clearTimeout(tt_);
+  tt_ = setTimeout(() => t.classList.remove("show"), 2000);
+}
+
+// อัปเดต UI สถานะร้านค้าและปุ่มแอดมิน
+function applyShopConfig() {
+  if (CFG.news) $("shop-news").textContent = CFG.news;
+  if (CFG.music) {
+    $("bg").src = CFG.music;
+    $("mus").style.display = "flex";
+  } else {
+    $("mus").style.display = "none";
+  }
+  if (CFG.open === false) {
+    $("st").textContent = "● ปิดร้านชั่วคราว";
+    $("st").style.background = "#e53935";
+    $("st").style.color = "#fff";
+  } else {
+    $("st").textContent = "● ONLINE";
+    $("st").style.background = "#fff9";
+    $("st").style.color = "#1f2d3a";
+  }
+  const adb = $("adb");
+  if (isAdmin) {
+    adb.innerHTML = "🔓 แอดมิน (จัดการ)";
+    adb.classList.add("logged");
+  } else {
+    adb.innerHTML = "⚙️ แอดมิน";
+    adb.classList.remove("logged");
+  }
+}
+
+function tabs() {
+  $("minmsg").style.display = G(tab) ? "" : "none";
+  $("tabs").innerHTML = TABS.map(([k,t]) => 
+    `<button class="${k==tab?'act':''}" onclick="setTab('${k}')">${t}${tc(k)?` <span class="bd">${tc(k)}</span>`:""}</button>`
+  ).join("");
+}
+
+function setTab(k) {
+  tab = k;
+  q = "";
+  tabs();
+  render();
+}
+
+function render() {
+  const gen = G(tab);
+  $("tools").innerHTML = gen 
+    ? `<input type="search" placeholder="🔍 ค้นหาสินค้าในหมวดนี้..." value="${esc(q)}" oninput="q=this.value;grid()">` 
+    : "";
+  $("main").innerHTML = `<div class="${G(tab)||tab=='up'?'grid':'wide'}" id="g"></div>`;
+  grid();
+}
+
+function grid() {
+  const g = $("g");
+  if (!DATA[tab]) DATA[tab] = [];
+  let list = DATA[tab].map((x,i) => ({...x, idx:i}));
+  const gen = G(tab) || tab == "up";
+  
+  if (G(tab) && q.trim()) {
+    list = list.filter(x => x.n.toLowerCase().includes(q.toLowerCase()));
+  }
+  
+  if (!list.length) {
+    g.innerHTML = '<div class="empty">ไม่พบสินค้าในหมวดนี้</div>';
+    return;
+  }
+
+  if (gen) {
+    g.innerHTML = list.map(x => {
+      const k = key(tab, x.idx), n = cart[k] || 0;
+      const oos = !!x.oos;
+      const priceText = tab == "up" 
+        ? `${fmt(x.p)} ฿ / ชิ้น` 
+        : `${fmt(x.p * 0.5)}฿ (5ชิ้น) · ${fmt(x.p)}฿ (10ชิ้น)`;
+      return `<div class="it ${n && !oos ? 'has' : ''} ${oos ? 'oos' : ''}">
+        ${x.l ? `<span class="lv">LV ${x.l}</span>` : ""}
+        ${isAdmin ? `<button class="edit-badge" title="แก้ไขสินค้านี้" onclick="openEditItemModal('${tab}', ${x.idx})">✏️ แก้</button>` : ""}
+        <div class="ic">${ic(x)}</div>
+        <div class="nm">${esc(x.n)}</div>
+        <div class="pr">${priceText}</div>
+        ${oos ? `<div class="oos-tag">❌ สินค้าหมด</div>` : ""}
+        <div class="q">
+          <button ${oos ? 'disabled' : `onclick="chg('${k}',-1)"`}>−</button>
+          <b>${oos ? 0 : n}</b>
+          <button ${oos ? 'disabled' : `onclick="chg('${k}',1)"`}>+</button>
+        </div>
+        ${oos ? '' : cnt(n)}
+      </div>`;
+    }).join("");
+  } else {
+    g.innerHTML = '<div class="big">' + list.map(x => {
+      const k = key(tab, x.idx), n = cart[k] || 0;
+      const oos = !!x.oos;
+      return `<div class="it ${n && !oos ? 'has' : ''} ${oos ? 'oos' : ''}">
+        ${isAdmin ? `<button class="edit-badge" title="แก้ไขสินค้านี้" onclick="openEditItemModal('${tab}', ${x.idx})">✏️ แก้ไข</button>` : ""}
+        <div class="ic">${ic(x)}</div>
+        <div class="nm">${esc(x.n)}</div>
+        ${x.tag ? `<span class="tg">${esc(x.tag)}</span>` : ""}
+        <div class="cost">${fmt(x.p)} ฿</div>
+        ${oos ? `<div class="oos-tag">❌ สินค้าหมด</div>` : ""}
+        <div class="q">
+          <button ${oos ? 'disabled' : `onclick="chg('${k}',-1)"`}>−</button>
+          <b>${oos ? 0 : n}</b>
+          <button ${oos ? 'disabled' : `onclick="chg('${k}',1)"`}>+</button>
+        </div>
+        ${oos ? '' : cnt(n)}
+      </div>`;
+    }).join("") + "</div>";
+  }
+}
+
+function chg(k, d) {
+  const [tt, ii] = k.split(':');
+  if (DATA[tt] && DATA[tt][+ii]?.oos) {
+    toast("❌ สินค้านี้หมดชั่วคราว");
+    return;
+  }
+  const n = Math.max(0, (cart[k] || 0) + d);
+  if (n) cart[k] = n;
+  else delete cart[k];
+  grid();
+  tabs();
+  sum();
+  if (DATA[tt] && DATA[tt][+ii]) {
+    toast(`${DATA[tt][+ii].n}: เลือกแล้ว ${n} ชิ้น`);
+  }
+}
+
+function items() {
+  return Object.entries(cart).map(([k,n]) => {
+    const [t,i] = k.split(":");
+    const x = DATA[t]?.[+i];
+    if (!x || x.oos) return null;
+    const per = G(t) ? x.p / 10 : x.p;
+    return {n: x.n, qty: n, t, sub: per * n, i: x.i};
+  }).filter(Boolean);
+}
+
+function total() {
+  const s = items().reduce((a,b) => a + b.sub, 0);
+  return {s, t: s * (1 - disc)};
+}
+
+function sum() {
+  const c = items().reduce((a,b) => a + b.qty, 0);
+  $("cnt").textContent = c + " ชิ้น";
+  $("tot").textContent = fmt(total().t) + " ฿";
+}
+
+function openCart() {
+  if (CFG.open === false) {
+    toast("⚠️ ร้านปิดรับออเดอร์ชั่วคราว");
+    return;
+  }
+  const it = items();
+  const box = $("mb");
+  if (!it.length) {
+    box.innerHTML = '<h3>🛒 รายการสั่งซื้อของคุณ</h3><p style="color:var(--mut)">ยังไม่มีสินค้าในตะกร้า เลือกสินค้าที่ต้องการได้เลยจ้า</p><button class="btn g" style="width:100%" onclick="closeM()">ปิดหน้าต่าง</button>';
+    show();
+    return;
+  }
+  const tt = total();
+  box.innerHTML = `<h3>🛒 รายการสั่งซื้อของคุณ</h3>
+    ${it.map(x => `<div class="row"><span>${esc(x.i)} ${esc(x.n)} × ${x.qty}</span><b>${fmt(x.sub*(1-disc))} ฿</b></div>`).join("")}
+    <div class="fm">
+      <label>👤 ชื่อลูกค้า *</label>
+      <input placeholder="ชื่อของคุณ" value="${esc(cust.name)}" oninput="cust.name=this.value">
+      <label>📞 ช่องทางการติดต่อ *</label>
+      <select onchange="cust.ch=this.value">
+        <option ${cust.ch=='LINE'?'selected':''}>LINE</option>
+        <option ${cust.ch=='Facebook'?'selected':''}>Facebook</option>
+      </select>
+      <input placeholder="ID LINE / ชื่อหรือลิงก์ Facebook" value="${esc(cust.contact)}" oninput="cust.contact=this.value">
+      <label>🎮 แท็กเกม Hay Day *</label>
+      <input placeholder="เช่น #ABC123" value="${esc(cust.tag)}" oninput="cust.tag=this.value">
+    </div>
+    <div class="row"><span>รวมทั้งหมด${disc?` (ลด ${disc*100}%)`:""}</span><b style="font-size:18px;color:var(--pri2)">${fmt(tt.t)} ฿</b></div>
+    <div style="display:flex;gap:8px;margin-top:12px">
+      <button class="btn g" onclick="closeM()">ปิด</button>
+      <button class="btn" style="flex:1" onclick="confirmOrder()">ยืนยันสั่งซื้อ ></button>
+    </div>`;
+  show();
+}
+
+function confirmOrder() {
+  const it = items();
+  const bad = it.filter(x => G(x.t) && x.qty < MIN);
+  if (bad.length) {
+    toast("⚠️ สั่งซื้อขั้นต่ำ " + MIN + " ชิ้นต่อรายการ");
+    return;
+  }
+  if (!cust.name.trim() || !cust.contact.trim() || !cust.tag.trim()) {
+    toast("⚠️ กรุณากรอกชื่อ ช่องทางติดต่อ และแท็กเกมให้ครบ");
+    return;
+  }
+  const no = "HD" + Math.floor(10000 + Math.random() * 90000);
+  const txt = `ออเดอร์ ${no}\n` + it.map(x => `- ${x.n} x${x.qty}`).join("\n") + `\nชื่อ: ${cust.name}\nติดต่อ (${cust.ch}): ${cust.contact}\nแท็กเกม: ${cust.tag}\nยอดรวม: ${fmt(total().t)} บาท`;
+  $("mb").innerHTML = `<h3>สรุปออเดอร์</h3>
+    <textarea id="tx" readonly>${esc(txt)}</textarea>
+    ${CFG.pay ? `<div class="row"><span>💳 โอนเงินที่</span><b>${esc(CFG.pay)}</b></div>` : ""}
+    <div class="fm">
+      <label>🧾 แนบสลิปโอนเงิน (JPG, PNG, PDF ไม่เกิน 5MB)</label>
+      <input id="sf" type="file" accept="image/jpeg,image/png,application/pdf" onchange="chkSlip(this.files[0])">
+      <div id="sp"></div>
+      <button class="btn g" id="sx" style="display:none" onclick="clrSlip()">🗑️ ลบ/เปลี่ยนไฟล์</button>
+      <div id="slipr" style="font-size:13px"></div>
+    </div>
+    <p style="font-size:13px;color:var(--mut)">คัดลอกข้อความออเดอร์แล้วส่งให้ทางร้านพร้อมสลิป</p>
+    <div style="display:flex;gap:8px">
+      <button class="btn g" onclick="closeM()">ปิด</button>
+      <button class="btn" style="flex:1" onclick="copyOrder()">คัดลอกออเดอร์</button>
+    </div>`;
+}
+
+function copyOrder() {
+  const t = $("tx");
+  t.select();
+  try { navigator.clipboard.writeText(t.value); } catch(e) { try { document.execCommand("copy"); } catch(_) {} }
+  $("mb").innerHTML = '<div class="ok">✅</div><h3 style="justify-content:center">สั่งซื้อสำเร็จ!</h3><p style="text-align:center">คัดลอกออเดอร์แล้ว<br>ส่งให้ทางร้านได้เลยจ้า 🌾</p><button class="btn" style="width:100%" onclick="done()">ตกลง</button>';
+}
+
+function done() {
+  cart = {}; disc = 0; dcode = "";
+  closeM(); grid(); sum();
+}
+
+function show() { $("m").classList.add("show"); }
+function closeM() { $("m").classList.remove("show"); }
+$("m").addEventListener("click", e => { if (e.target.id == "m") closeM(); });
+
+function clrSlip() {
+  $("sf").value = "";
+  $("sp").innerHTML = "";
+  $("sx").style.display = "none";
+  $("slipr").textContent = "";
+}
+
+function chkSlip(f) {
+  const r = $("slipr");
+  if (!f) return;
+  if (!/^(image\/(jpeg|png)|application\/pdf)$/.test(f.type) || f.size > 5 * 1024 * 1024) {
+    toast("⚠️ รองรับ JPG, PNG, PDF ขนาดไม่เกิน 5MB");
+    clrSlip();
+    return;
+  }
+  const pv = $("sp");
+  pv.innerHTML = "";
+  if (f.type == "application/pdf") {
+    pv.textContent = "📄 " + f.name;
+  } else {
+    const im = document.createElement("img");
+    im.src = URL.createObjectURL(f);
+    im.style.cssText = "max-width:100%;max-height:160px;border-radius:10px";
+    pv.appendChild(im);
+  }
+  $("sx").style.display = "";
+  r.textContent = "📎 แนบไฟล์เรียบร้อย แอดมินจะตรวจสอบสลิปให้จ้า";
+}
+
+// ==========================================
+// ระบบแอดมิน (Admin Management System)
+// ==========================================
+
+function adminEntry() {
+  if (isAdmin) {
+    openAdminPanel();
+    return;
+  }
+  $("mb").innerHTML = `
+    <h3>🔐 เข้าสู่ระบบแอดมิน</h3>
+    <p style="font-size:13px;color:var(--mut);margin-top:0">กรอกรหัสผ่านแอดมินเพื่อเพิ่ม ลบ หรือแก้ไขสินค้า</p>
+    <div class="fm">
+      <input type="password" id="ad-pass-in" placeholder="กรอกรหัสผ่านแอดมิน..." onkeydown="if(event.key==='Enter')checkAdminPass()">
+    </div>
+    <div style="display:flex;gap:8px;margin-top:12px">
+      <button class="btn g" onclick="closeM()">ยกเลิก</button>
+      <button class="btn" style="flex:1" onclick="checkAdminPass()">เข้าสู่ระบบ</button>
+    </div>
+  `;
+  show();
+  setTimeout(() => $("ad-pass-in")?.focus(), 100);
+}
+
+function checkAdminPass() {
+  const val = $("ad-pass-in").value;
+  if (val === (CFG.pass || "100950")) {
+    isAdmin = true;
+    applyShopConfig();
+    grid(); // แสดงปุ่ม ✏️ แก้ไข บนการ์ดสินค้าทันที
+    toast("✅ เข้าสู่ระบบแอดมินสำเร็จ!");
+    openAdminPanel();
+  } else {
+    toast("❌ รหัสผ่านไม่ถูกต้อง!");
+  }
+}
+
+function logoutAdmin() {
+  isAdmin = false;
+  applyShopConfig();
+  grid();
+  closeM();
+  toast("🔒 ออกจากระบบแอดมินแล้ว");
+}
+
+function saveAdminData() {
+  CFG.customData = DATA;
+  if (window.cloudSync && window.cloudSync.ready) {
+    window.cloudSync.save(CFG);
+  }
+  applyShopConfig();
+  grid();
+  tabs();
+  sum();
+}
+
+// หน้าต่างแก้ไขสินค้าชิ้นเดียว (เปิดจากการกดปุ่ม ✏️ บนการ์ดสินค้า)
+function openEditItemModal(cat, idx) {
+  const item = DATA[cat][idx];
+  if (!item) return;
+  const isGeneric = G(cat);
+  const priceLabel = isGeneric ? "ราคาต่อ 10 ชิ้น (บาท)" : "ราคาต่อชิ้น (บาท)";
+  
+  $("mb").innerHTML = `
+    <h3>✏️ แก้ไขสินค้า</h3>
+    <div class="fm">
+      <label style="display:flex;align-items:center;gap:8px;cursor:pointer;background:color-mix(in srgb,#e53935 12%,var(--bg));padding:10px;border-radius:10px;border:1.5px solid #e53935;color:#e53935">
+        <input type="checkbox" id="ei-oos" ${item.oos ? 'checked' : ''} style="width:18px;height:18px">
+        <span>❌ สินค้าหมด (ทำให้รูปเป็นสีเทาและกดสั่งซื้อไม่ได้)</span>
+      </label>
+
+      <label>ชื่อสินค้า</label>
+      <input id="ei-name" value="${esc(item.n)}">
+      
+      <div style="display:flex;gap:8px">
+        <div style="flex:1">
+          <label>อีโมจิไอคอน</label>
+          <input id="ei-icon" value="${esc(item.i || '🍰')}" style="width:100%">
+        </div>
+        <div style="flex:1">
+          <label>${priceLabel}</label>
+          <input id="ei-price" type="number" step="0.1" value="${item.p}" style="width:100%">
+        </div>
+      </div>
+
+      <div style="display:flex;gap:8px">
+        <div style="flex:1">
+          <label>เลเวล (ใส่ 0 ถ้าไม่แสดง)</label>
+          <input id="ei-lv" type="number" value="${item.l || 0}" style="width:100%">
+        </div>
+        <div style="flex:1">
+          <label>ป้ายกำกับ (เช่น 1,000,000 เหรียญ)</label>
+          <input id="ei-tag" value="${esc(item.tag || '')}" style="width:100%">
+        </div>
+      </div>
+
+      <label>ลิงก์รูปภาพ URL (ถ้ามี จะแสดงแทนอีโมจิ)</label>
+      <input id="ei-img" value="${esc(item.img || '')}" placeholder="https://...">
+      
+      <label>หรืออัปโหลดรูปภาพจากเครื่อง</label>
+      <input type="file" accept="image/*" onchange="handleItemImageUpload(this.files[0], 'ei-img')">
+    </div>
+    
+    <div style="display:flex;gap:8px;margin-top:14px">
+      <button class="btn r" onclick="deleteItem('${cat}', ${idx})">🗑️ ลบ</button>
+      <button class="btn g" onclick="closeM()">ยกเลิก</button>
+      <button class="btn" style="flex:1" onclick="saveSingleItem('${cat}', ${idx})">💾 บันทึก</button>
+    </div>
+  `;
+  show();
+}
+
+function saveSingleItem(cat, idx) {
+  const n = $("ei-name").value.trim();
+  const i = $("ei-icon").value.trim() || "📦";
+  const p = parseFloat($("ei-price").value) || 0;
+  const l = parseInt($("ei-lv").value) || 0;
+  const tag = $("ei-tag").value.trim();
+  const img = $("ei-img").value.trim();
+  const oos = $("ei-oos").checked;
+
+  if (!n) {
+    toast("⚠️ กรุณากรอกชื่อสินค้า");
+    return;
+  }
+
+  if (oos) {
+    delete cart[key(cat, idx)];
+  }
+
+  DATA[cat][idx] = { n, i, p, l, tag, img, oos };
+  saveAdminData();
+  closeM();
+  toast("✅ บันทึกการแก้ไขสินค้าเรียบร้อย");
+}
+
+function deleteItem(cat, idx) {
+  const item = DATA[cat][idx];
+  DATA[cat].splice(idx, 1);
+  // ล้างตะกร้าเพื่อป้องกัน index คลาดเคลื่อน
+  cart = {};
+  saveAdminData();
+  closeM();
+  toast(`🗑️ ลบ "${item.n}" เรียบร้อย`);
+}
+
+function handleItemImageUpload(file, targetInputId) {
+  if (!file) return;
+  if (file.size > 1024 * 1024) {
+    toast("⚠️ รูปภาพควรมีขนาดไม่เกิน 1MB");
+    return;
+  }
+  const reader = new FileReader();
+  reader.onload = e => {
+    // ย่อขนาดรูปภาพอัตโนมัติเพื่อประหยัดพื้นที่
+    const img = new Image();
+    img.onload = () => {
+      const canvas = document.createElement("canvas");
+      const max = 128;
+      let w = img.width, h = img.height;
+      if (w > h) { if (w > max) { h *= max / w; w = max; } }
+      else { if (h > max) { w *= max / h; h = max; } }
+      canvas.width = w;
+      canvas.height = h;
+      canvas.getContext("2d").drawImage(img, 0, 0, w, h);
+      $(targetInputId).value = canvas.toDataURL("image/png");
+      toast("✅ อัปโหลดรูปภาพสำเร็จ");
+    };
+    img.src = e.target.result;
+  };
+  reader.readAsDataURL(file);
+}
+
+// หน้าต่างหลักของหลังบ้านแอดมิน
+function openAdminPanel() {
+  adminCatTab = tab;
+  renderAdminPanel();
+  show();
+}
+
+function renderAdminPanel() {
+  $("mb").innerHTML = `
+    <h3>
+      <span>⚙️ จัดการหลังบ้านแอดมิน</span>
+      <button class="btn r sm-btn" onclick="logoutAdmin()">ออกจากระบบ</button>
+    </h3>
+    <div class="tabs-ad">
+      <button class="${adminPanelTab=='items'?'act':''}" onclick="adminPanelTab='items';renderAdminPanel()">📦 จัดการสินค้า</button>
+      <button class="${adminPanelTab=='settings'?'act':''}" onclick="adminPanelTab='settings';renderAdminPanel()">🏪 ตั้งค่าร้านค้า</button>
+    </div>
+    <div id="ad-body"></div>
+    <div style="display:flex;gap:8px;margin-top:14px;border-top:1px solid var(--line);padding-top:10px">
+      <button class="btn g" onclick="closeM()">ปิดหน้าต่าง</button>
+      <button class="btn w" style="flex:1" onclick="exportHtmlFile()">📥 ดาวน์โหลดไฟล์เว็บอัปเดต (.html)</button>
+    </div>
+  `;
+  
+  if (adminPanelTab === "items") {
+    renderAdminItemsTab();
+  } else {
+    renderAdminSettingsTab();
+  }
+}
+
+function renderAdminItemsTab() {
+  const list = DATA[adminCatTab] || [];
+  const filtered = list.map((x, idx) => ({...x, idx}))
+    .filter(x => !adminSearch.trim() || x.n.toLowerCase().includes(adminSearch.toLowerCase()));
+
+  $("ad-body").innerHTML = `
+    <div style="display:flex;gap:6px;margin-bottom:8px">
+      <select style="flex:1;padding:8px;border-radius:10px;border:2px solid var(--line);background:var(--bg);color:var(--ink);font:inherit;font-weight:700" onchange="adminCatTab=this.value;adminSearch='';renderAdminItemsTab()">
+        ${TABS.map(([k,t]) => `<option value="${k}" ${k==adminCatTab?'selected':''}>${t} (${(DATA[k]||[]).length})</option>`).join("")}
+      </select>
+      <button class="btn" onclick="openAddNewItemModal()">+ เพิ่มสินค้าใหม่</button>
+    </div>
+    <input type="search" placeholder="🔍 ค้นหาสินค้าในหมวดนี้..." value="${esc(adminSearch)}" 
+      oninput="adminSearch=this.value;renderAdminItemsListOnly()" 
+      style="width:100%;padding:8px 10px;border-radius:10px;border:2px solid var(--line);background:var(--bg);color:var(--ink);font:inherit;margin-bottom:8px">
+    <div id="ad-items-list" style="max-height:42vh;overflow-y:auto;padding-right:4px"></div>
+  `;
+  renderAdminItemsListOnly();
+}
+
+function renderAdminItemsListOnly() {
+  const list = DATA[adminCatTab] || [];
+  const filtered = list.map((x, idx) => ({...x, idx}))
+    .filter(x => !adminSearch.trim() || x.n.toLowerCase().includes(adminSearch.toLowerCase()));
+
+  if (!filtered.length) {
+    $("ad-items-list").innerHTML = `<div style="text-align:center;color:var(--mut);padding:20px">ไม่พบสินค้า</div>`;
+    return;
+  }
+
+  $("ad-items-list").innerHTML = filtered.map(x => `
+    <div class="ad-card" style="${x.oos ? 'opacity:0.75;border-color:#e53935' : ''}">
+      <div class="ad-row" style="justify-content:space-between">
+        <div style="display:flex;align-items:center;gap:8px;font-weight:700">
+          <span style="font-size:22px;${x.oos ? 'filter:grayscale(100%)' : ''}">${ic(x)}</span>
+          <div>
+            <div>${esc(x.n)} ${x.oos ? '<span style="background:#e53935;color:#fff;font-size:10px;padding:1px 6px;border-radius:6px">สินค้าหมด</span>' : ''}</div>
+            <div style="font-size:12px;color:var(--mut)">ราคา: ${fmt(x.p)} ฿ ${G(adminCatTab)?'(ต่อ 10 ชิ้น)':'(ต่อชิ้น)'} ${x.l?`· LV ${x.l}`:''}</div>
+          </div>
+        </div>
+        <div style="display:flex;gap:4px">
+          <button class="btn ${x.oos ? 'g' : 'r'} sm-btn" title="สลับสถานะหมด/มีของ" onclick="toggleItemOOS('${adminCatTab}', ${x.idx})">${x.oos ? '🟢 เปิดขาย' : '❌ หมด'}</button>
+          <button class="btn w sm-btn" onclick="openEditItemModal('${adminCatTab}', ${x.idx})">✏️ แก้ไข</button>
+          <button class="btn r sm-btn" onclick="deleteItemFromPanel('${adminCatTab}', ${x.idx})">🗑️</button>
+        </div>
+      </div>
+    </div>
+  `).join("");
+}
+
+function toggleItemOOS(cat, idx) {
+  if (!DATA[cat][idx]) return;
+  DATA[cat][idx].oos = !DATA[cat][idx].oos;
+  if (DATA[cat][idx].oos) {
+    delete cart[key(cat, idx)];
+  }
+  saveAdminData();
+  renderAdminItemsListOnly();
+  toast(DATA[cat][idx].oos ? `❌ ตั้งค่า "${DATA[cat][idx].n}" เป็นสินค้าหมดแล้ว` : `🟢 เปิดขาย "${DATA[cat][idx].n}" แล้ว`);
+}
+
+function deleteItemFromPanel(cat, idx) {
+  const name = DATA[cat][idx]?.n;
+  DATA[cat].splice(idx, 1);
+  cart = {};
+  saveAdminData();
+  renderAdminItemsListOnly();
+  toast(`🗑️ ลบ "${name}" เรียบร้อย`);
+}
+
+function openAddNewItemModal() {
+  const isGeneric = G(adminCatTab);
+  $("mb").innerHTML = `
+    <h3>➕ เพิ่มสินค้าใหม่ในหมวด ${TABS.find(t=>t[0]==adminCatTab)?.[1] || ''}</h3>
+    <div class="fm">
+      <label>ชื่อสินค้า *</label>
+      <input id="ni-name" placeholder="เช่น เค้กช็อกโกแลตพิเศษ">
+      <div style="display:flex;gap:8px">
+        <div style="flex:1">
+          <label>อีโมจิไอคอน</label>
+          <input id="ni-icon" value="🍰" style="width:100%">
+        </div>
+        <div style="flex:1">
+          <label>${isGeneric ? 'ราคาต่อ 10 ชิ้น (บาท)' : 'ราคาต่อชิ้น (บาท)'}</label>
+          <input id="ni-price" type="number" step="0.1" value="${isGeneric ? 1 : 30}" style="width:100%">
+        </div>
+      </div>
+      <div style="display:flex;gap:8px">
+        <div style="flex:1">
+          <label>เลเวล (ถ้ามี)</label>
+          <input id="ni-lv" type="number" value="0" style="width:100%">
+        </div>
+        <div style="flex:1">
+          <label>ป้ายกำกับ (ถ้ามี)</label>
+          <input id="ni-tag" placeholder="เช่น ขายดี" style="width:100%">
+        </div>
+      </div>
+      <label>ลิงก์รูปภาพ URL (ถ้ามี)</label>
+      <input id="ni-img" placeholder="https://...">
+      <label>หรืออัปโหลดรูปภาพ</label>
+      <input type="file" accept="image/*" onchange="handleItemImageUpload(this.files[0], 'ni-img')">
+    </div>
+    <div style="display:flex;gap:8px;margin-top:12px">
+      <button class="btn g" onclick="renderAdminPanel()">ย้อนกลับ</button>
+      <button class="btn" style="flex:1" onclick="confirmAddNewItem()">➕ เพิ่มสินค้า</button>
+    </div>
+  `;
+}
+
+function confirmAddNewItem() {
+  const n = $("ni-name").value.trim();
+  const i = $("ni-icon").value.trim() || "📦";
+  const p = parseFloat($("ni-price").value) || 0;
+  const l = parseInt($("ni-lv").value) || 0;
+  const tag = $("ni-tag").value.trim();
+  const img = $("ni-img").value.trim();
+
+  if (!n) {
+    toast("⚠️ กรุณากรอกชื่อสินค้า");
+    return;
+  }
+
+  DATA[adminCatTab].unshift({ n, i, p, l, tag, img });
+  saveAdminData();
+  toast(`✅ เพิ่ม "${n}" เรียบร้อย`);
+  renderAdminPanel();
+}
+
+function renderAdminSettingsTab() {
+  $("ad-body").innerHTML = `
+    <div class="fm">
+      <label style="display:flex;align-items:center;gap:8px;cursor:pointer">
+        <input type="checkbox" id="set-open" ${CFG.open===false?"":"checked"} style="width:18px;height:18px">
+        <span>🟢 เปิดรับออเดอร์หน้าร้าน</span>
+      </label>
+      <label>📢 ข้อความประกาศวิ่งด้านบน</label>
+      <input id="set-news" value="${esc(CFG.news || '')}">
+      <label>💳 ช่องทางการโอนเงิน (แสดงตอนสรุปออเดอร์)</label>
+      <input id="set-pay" value="${esc(CFG.pay || '')}" placeholder="เช่น พร้อมเพย์ 08x-xxx-xxxx ชื่อบัญชี...">
+      <label>🎵 ลิงก์เพลงพื้นหลัง (.mp3)</label>
+      <input id="set-music" value="${esc(CFG.music || '')}" placeholder="https://...mp3">
+      <label>🔑 เปลี่ยนรหัสผ่านแอดมิน</label>
+      <input id="set-pass" value="${esc(CFG.pass || '100950')}">
+    </div>
+    <div style="display:flex;gap:8px;margin-top:10px">
+      <button class="btn r sm-btn" onclick="resetAllStoreData()">🔄 รีเซ็ตข้อมูลเริ่มต้น</button>
+      <button class="btn" style="flex:1" onclick="saveStoreSettings()">💾 บันทึกการตั้งค่าร้าน</button>
+    </div>
+  `;
+}
+
+function saveStoreSettings() {
+  CFG.open = $("set-open").checked;
+  CFG.news = $("set-news").value.trim();
+  CFG.pay = $("set-pay").value.trim();
+  CFG.music = $("set-music").value.trim();
+  CFG.pass = $("set-pass").value.trim() || "100950";
+  saveAdminData();
+  toast("✅ บันทึกการตั้งค่าร้านเรียบร้อย");
+}
+
+function resetAllStoreData() {
+  DATA = JSON.parse(JSON.stringify(DEFAULT_DATA));
+  CFG.customData = null;
+  cart = {};
+  saveAdminData();
+  toast("🔄 รีเซ็ตข้อมูลสินค้ากลับเป็นค่าเริ่มต้นและอัปเดตลงฐานข้อมูลแล้ว");
+  renderAdminPanel();
+}
+
+// ส่งออกเป็นไฟล์ HTML ที่มีข้อมูลที่แก้ไขฝังอยู่พร้อมนำไปอัปโหลดขึ้นเว็บโฮสติ้งได้ทันที
+function exportHtmlFile() {
+  const exportCfg = {...CFG, customData: DATA};
+  const jsonStr = JSON.stringify(exportCfg).replace(/</g, "\\u003c");
+  const newHtml = "<!DOCTYPE html>\n" + SRC.replace(
+    /(<script id="cfg" type="application\/json">)[\s\S]*?(<\/script>)/,
+    (_, a1, a2) => a1 + jsonStr + a2
+  );
+  const blob = new Blob([newHtml], {type: "text/html;charset=utf-8"});
+  const a = document.createElement("a");
+  a.href = URL.createObjectURL(blob);
+  a.download = "Kanokphorn-HayDay-Store.html";
+  a.click();
+  toast("📥 ดาวน์โหลดไฟล์ HTML เรียบร้อย!");
+}
+
+// ระบบสลับธีมมืด/สว่าง
+try {
+  const th = localStorage.getItem("hd-theme");
+  if (th) document.documentElement.dataset.theme = th;
+} catch(e) {}
+
+function toggleTheme() {
+  const d = document.documentElement;
+  const dark = d.dataset.theme ? d.dataset.theme == "dark" : matchMedia("(prefers-color-scheme: dark)").matches;
+  const n = dark ? "light" : "dark";
+  d.dataset.theme = n;
+  try { localStorage.setItem("hd-theme", n); } catch(e) {}
+}
+
+// ซ่อนปุ่มแอดมินเมื่อเลื่อนหน้าจอลง และแสดงเมื่อเลื่อนกลับขึ้นมาสุดด้านบน
+window.addEventListener("scroll", () => {
+  const adb = $("adb");
+  if (!adb) return;
+  if (window.scrollY > 15) {
+    adb.classList.add("hide-top");
+  } else {
+    adb.classList.remove("hide-top");
+  }
+}, { passive: true });
+
+// เริ่มต้นทำงาน
+applyShopConfig();
+tabs();
+render();
+sum();
+</script>
+</body>
+</html>
