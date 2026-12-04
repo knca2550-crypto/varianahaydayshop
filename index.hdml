@@ -1,0 +1,2074 @@
+<!DOCTYPE html>
+<html lang="th">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+<title>Nokrakgay - ร้านค้าไอเท็มเกม Hay Day และ แอปพรีเมียม</title>
+<style>
+:root {
+  --bg: #FAF3E6;
+  --card: #FFFDF9;
+  --ink: #3B1818;
+  --mut: #8A5A5A;
+  --pri: #C62828;
+  --pri2: #8E0000;
+  --acc: #F7D9D5;
+  --line: #E8C9C3;
+  --sh: rgba(138, 28, 28, 0.14);
+}
+@media (prefers-color-scheme: dark) {
+  :root:not([data-theme="light"]) {
+    --bg: #220E0E;
+    --card: #311515;
+    --ink: #FAF3E6;
+    --mut: #D8B4AE;
+    --pri: #EF5350;
+    --pri2: #FF8A80;
+    --acc: #571919;
+    --line: #5C2626;
+    --sh: rgba(0, 0, 0, 0.45);
+  }
+}
+:root[data-theme="dark"] {
+  --bg: #220E0E;
+  --card: #311515;
+  --ink: #FAF3E6;
+  --mut: #D8B4AE;
+  --pri: #EF5350;
+  --pri2: #FF8A80;
+  --acc: #571919;
+  --line: #5C2626;
+  --sh: rgba(0, 0, 0, 0.45);
+}
+
+* {
+  box-sizing: border-box;
+}
+
+html {
+  scroll-padding-top: env(safe-area-inset-top, 0px);
+}
+
+body {
+  margin: 0;
+  background: var(--bg);
+  color: var(--ink);
+  font-family: "Noto Sans Thai", "Sarabun", "Inter", system-ui, -apple-system, sans-serif;
+  padding-top: env(safe-area-inset-top, 0px);
+  padding-bottom: 112px;
+  overflow-x: hidden;
+}
+
+header {
+  text-align: center;
+  padding: 46px 14px 16px;
+  background: linear-gradient(180deg, color-mix(in srgb, var(--pri) 18%, var(--bg)), var(--bg));
+  position: relative;
+}
+
+.logo {
+  font-size: 44px;
+  line-height: 1.1;
+}
+
+h1 {
+  margin: 4px 0 2px;
+  font-size: 30px;
+  letter-spacing: 1.5px;
+  color: var(--pri);
+  text-shadow: 0 2px 0 rgba(255, 255, 255, 0.65);
+}
+
+.slogan {
+  color: var(--mut);
+  margin: 4px 0 12px;
+  font-size: 14px;
+  font-weight: 600;
+}
+
+.status-row {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  flex-wrap: wrap;
+}
+
+.st-badge {
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  background: var(--pri);
+  color: #fff;
+  border-radius: 99px;
+  padding: 5px 14px;
+  font-size: 12px;
+  font-weight: 700;
+  box-shadow: 0 2px 6px var(--sh);
+}
+
+.st-badge.closed {
+  background: #5D4037;
+  color: #FAF3E6;
+}
+
+.hours-anim {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  background: var(--card);
+  color: var(--pri);
+  border: 2px solid var(--pri);
+  border-radius: 99px;
+  padding: 4px 14px;
+  font-size: 12px;
+  font-weight: 800;
+  box-shadow: 0 2px 8px var(--sh);
+  animation: hoursPulse 2.2s ease-in-out infinite;
+}
+
+.hours-anim .clk {
+  display: inline-block;
+  animation: clkSwing 3.5s ease-in-out infinite;
+}
+
+@keyframes hoursPulse {
+  0%, 100% { transform: scale(1); }
+  50% { transform: scale(1.04); }
+}
+
+@keyframes clkSwing {
+  0%, 75% { transform: rotate(0deg); }
+  85% { transform: rotate(16deg); }
+  95% { transform: rotate(-10deg); }
+  100% { transform: rotate(0deg); }
+}
+
+.main-switch {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  flex-wrap: wrap;
+  margin-top: 14px;
+}
+
+.main-switch button {
+  border: 2px solid var(--line);
+  background: var(--card);
+  color: var(--ink);
+  padding: 8px 14px;
+  border-radius: 12px;
+  font: inherit;
+  font-size: 13px;
+  font-weight: 700;
+  cursor: pointer;
+  transition: 0.15s;
+}
+
+.main-switch button.act {
+  background: var(--pri);
+  color: #fff;
+  border-color: var(--pri2);
+}
+
+.main-switch button.back-portal {
+  background: var(--acc);
+  border-color: var(--pri);
+  color: var(--pri2);
+}
+
+.closed-alert {
+  display: none;
+  background: #9B1C1C;
+  color: #FFFDF9;
+  text-align: center;
+  padding: 9px 14px;
+  font-size: 13px;
+  font-weight: 700;
+}
+
+.closed-alert.show {
+  display: block;
+}
+
+.news {
+  background: var(--acc);
+  color: var(--ink);
+  overflow: hidden;
+  white-space: nowrap;
+  padding: 7px 0;
+  font-weight: 700;
+  border-top: 1px solid var(--line);
+  border-bottom: 1px solid var(--line);
+}
+
+.news span {
+  display: inline-block;
+  padding-left: 100%;
+  animation: mq 16s linear infinite;
+}
+
+@keyframes mq {
+  to { transform: translateX(-100%); }
+}
+
+nav {
+  display: flex;
+  gap: 8px;
+  overflow-x: auto;
+  padding: 12px;
+  position: sticky;
+  top: env(safe-area-inset-top, 0px);
+  background: var(--bg);
+  z-index: 5;
+  border-bottom: 1px solid var(--line);
+  -webkit-overflow-scrolling: touch;
+}
+
+nav button {
+  flex: none;
+  border: 2px solid var(--line);
+  background: var(--card);
+  color: var(--ink);
+  padding: 8px 14px;
+  border-radius: 12px;
+  font: inherit;
+  font-weight: 700;
+  cursor: pointer;
+  transition: 0.15s;
+}
+
+nav button.act {
+  background: var(--pri);
+  color: #fff;
+  border-color: var(--pri2);
+}
+
+.tools {
+  display: flex;
+  gap: 8px;
+  padding: 10px 12px 8px;
+  flex-wrap: wrap;
+  max-width: 1100px;
+  margin: auto;
+}
+
+.tools input {
+  flex: 1;
+  min-width: 150px;
+  padding: 10px 12px;
+  border-radius: 12px;
+  border: 2px solid var(--line);
+  background: var(--card);
+  color: var(--ink);
+  font: inherit;
+}
+
+.grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(136px, 1fr));
+  gap: 14px 10px;
+  padding: 8px 12px;
+  max-width: 1100px;
+  margin: auto;
+}
+
+.it {
+  background: var(--card);
+  border: 2px solid var(--line);
+  border-radius: 16px;
+  padding: 10px 8px;
+  text-align: center;
+  box-shadow: 0 3px 0 var(--sh);
+  position: relative;
+  transition: 0.15s;
+}
+
+.it.has {
+  border-color: var(--pri);
+  background: color-mix(in srgb, var(--pri) 8%, var(--card));
+}
+
+.it.oos {
+  opacity: 0.65;
+  background: color-mix(in srgb, var(--mut) 12%, var(--card));
+  border-color: var(--mut);
+}
+
+.it.oos .ic,
+.it.oos .nm,
+.it.oos .pr,
+.it.oos .cost {
+  filter: grayscale(100%);
+  opacity: 0.6;
+}
+
+.it.oos .q button {
+  background: var(--mut);
+  color: #fff;
+  opacity: 0.4;
+  cursor: not-allowed;
+}
+
+.oos-tag {
+  display: inline-block;
+  background: #B71C1C;
+  color: #fff;
+  font-size: 11px;
+  font-weight: 700;
+  padding: 2px 8px;
+  border-radius: 99px;
+  margin-top: 4px;
+}
+
+.lv {
+  position: absolute;
+  top: -9px;
+  left: -6px;
+  background: var(--pri);
+  color: #fff;
+  font-size: 11px;
+  font-weight: 700;
+  border-radius: 8px;
+  padding: 1px 7px;
+}
+
+.stk {
+  position: absolute;
+  top: -9px;
+  left: -6px;
+  background: #2e7d32;
+  color: #fff;
+  font-size: 11px;
+  font-weight: 700;
+  border-radius: 8px;
+  padding: 1px 7px;
+  z-index: 2;
+}
+
+.lvreq {
+  margin: 4px 0;
+  background: #FFF3CD;
+  color: #7A4B00;
+  border: 1.5px solid #E0A800;
+  border-radius: 8px;
+  padding: 3px 8px;
+  font-size: 12px;
+  font-weight: 800;
+}
+
+.stk.zero {
+  background: #B71C1C;
+}
+
+.lv ~ .stk {
+  top: 14px;
+}
+
+.edit-badge {
+  position: absolute;
+  top: -9px;
+  right: -6px;
+  background: #ff9800;
+  color: #fff;
+  border: none;
+  font-size: 12px;
+  font-weight: 700;
+  border-radius: 8px;
+  padding: 2px 7px;
+  cursor: pointer;
+  box-shadow: 0 2px 4px rgba(0, 0, 0, 0.2);
+  z-index: 2;
+}
+
+.ic {
+  font-size: 40px;
+  line-height: 1.2;
+  min-height: 48px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.nm {
+  font-size: 13px;
+  font-weight: 700;
+  min-height: 36px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.pr {
+  font-size: 12px;
+  color: var(--mut);
+}
+
+.q {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  margin-top: 8px;
+}
+
+.q button {
+  width: 30px;
+  height: 30px;
+  border-radius: 50%;
+  border: 0;
+  background: var(--pri);
+  color: #fff;
+  font-size: 18px;
+  font-weight: 700;
+  cursor: pointer;
+}
+
+.q button:disabled {
+  opacity: 0.35;
+  cursor: not-allowed;
+}
+
+.q b {
+  min-width: 24px;
+  font-size: 14px;
+}
+
+.big {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(210px, 1fr));
+  gap: 14px;
+}
+
+.big .ic {
+  font-size: 52px;
+}
+
+.big .nm {
+  font-size: 15px;
+}
+
+.cost {
+  font-size: 18px;
+  font-weight: 800;
+  color: var(--pri);
+  margin-top: 4px;
+}
+
+.big .tg {
+  background: var(--acc);
+  color: var(--ink);
+  font-size: 11px;
+  border-radius: 8px;
+  padding: 2px 8px;
+  display: inline-block;
+  font-weight: 700;
+  margin-top: 4px;
+}
+
+.wide {
+  max-width: 1100px;
+  margin: auto;
+  padding: 8px 12px;
+}
+
+.bar {
+  position: fixed;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  background: var(--card);
+  border-top: 3px solid var(--pri);
+  padding: 10px 14px calc(10px + env(safe-area-inset-bottom, 0px));
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  z-index: 9;
+  box-shadow: 0 -4px 12px var(--sh);
+}
+
+.bar .sm {
+  flex: 1;
+  font-size: 13px;
+  color: var(--mut);
+}
+
+.bar .tot {
+  font-size: 20px;
+  font-weight: 800;
+  color: var(--ink);
+}
+
+.btn {
+  border: 0;
+  border-radius: 12px;
+  padding: 10px 14px;
+  font: inherit;
+  font-weight: 700;
+  cursor: pointer;
+  color: #fff;
+  background: var(--pri);
+  transition: 0.15s;
+}
+
+.btn:hover {
+  filter: brightness(1.06);
+}
+
+.btn:disabled {
+  opacity: 0.45;
+  cursor: not-allowed;
+  filter: none;
+}
+
+.btn.g {
+  background: var(--line);
+  color: var(--ink);
+}
+
+.btn.r {
+  background: #B71C1C;
+  color: #fff;
+}
+
+.btn.w {
+  background: #ff9800;
+  color: #fff;
+}
+
+.btn.sm-btn {
+  padding: 6px 10px;
+  font-size: 12px;
+  border-radius: 8px;
+}
+
+.mask {
+  position: fixed;
+  inset: 0;
+  background: rgba(0, 0, 0, 0.65);
+  display: none;
+  align-items: center;
+  justify-content: center;
+  z-index: 25;
+  padding: 14px;
+  backdrop-filter: blur(2px);
+}
+
+.mask.show {
+  display: flex;
+}
+
+.box {
+  background: var(--card);
+  border-radius: 18px;
+  padding: 18px;
+  width: 100%;
+  max-width: 500px;
+  max-height: 88vh;
+  overflow: auto;
+  box-shadow: 0 10px 30px rgba(0, 0, 0, 0.35);
+  border: 2px solid var(--line);
+}
+
+.row {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 8px;
+  padding: 8px 0;
+  border-bottom: 1px dashed var(--line);
+  font-size: 14px;
+}
+
+.box h3 {
+  margin: 0 0 10px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  color: var(--pri);
+}
+
+.box textarea {
+  width: 100%;
+  height: 125px;
+  border-radius: 10px;
+  border: 2px solid var(--line);
+  background: var(--bg);
+  color: var(--ink);
+  padding: 8px;
+  font: 13px monospace;
+}
+
+.ok {
+  text-align: center;
+  font-size: 60px;
+  animation: pop 0.5s ease;
+}
+
+@keyframes pop {
+  0% { transform: scale(0.4); opacity: 0; }
+  75% { transform: scale(1.15); opacity: 1; }
+  100% { transform: scale(1); }
+}
+
+footer {
+  text-align: center;
+  color: var(--mut);
+  font-size: 13px;
+  padding: 20px 12px;
+}
+
+.empty {
+  text-align: center;
+  color: var(--mut);
+  padding: 32px 12px;
+  grid-column: 1 / -1;
+}
+
+.cn {
+  margin-top: 6px;
+  font-size: 12px;
+  font-weight: 700;
+  color: var(--pri);
+}
+
+.cn.bad {
+  color: #B71C1C;
+}
+
+.bd {
+  background: var(--acc);
+  color: var(--ink);
+  border-radius: 99px;
+  padding: 0 7px;
+  font-size: 12px;
+}
+
+nav button.act .bd {
+  background: #fff;
+  color: var(--pri);
+}
+
+#toast {
+  position: fixed;
+  left: 50%;
+  bottom: 96px;
+  transform: translateX(-50%) translateY(20px);
+  background: #3B1818;
+  color: #FAF3E6;
+  padding: 10px 18px;
+  border-radius: 99px;
+  font-size: 14px;
+  opacity: 0;
+  pointer-events: none;
+  transition: 0.25s;
+  z-index: 45;
+  max-width: 90%;
+  text-align: center;
+  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.3);
+  border: 1px solid var(--pri);
+}
+
+#toast.show {
+  opacity: 1;
+  transform: translateX(-50%);
+}
+
+.fm {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  margin: 10px 0;
+}
+
+.fm input,
+.fm select {
+  padding: 9px 11px;
+  border-radius: 10px;
+  border: 2px solid var(--line);
+  background: var(--bg);
+  color: var(--ink);
+  font: inherit;
+}
+
+.fm input[readonly] {
+  opacity: 0.85;
+  background: color-mix(in srgb, var(--line) 40%, var(--bg));
+  cursor: not-allowed;
+}
+
+.fm label {
+  font-size: 13px;
+  font-weight: 700;
+}
+
+.fab {
+  position: fixed;
+  right: 14px;
+  top: calc(10px + env(safe-area-inset-top, 0px));
+  z-index: 12;
+  border: 2px solid var(--line);
+  border-radius: 99px;
+  padding: 8px 13px;
+  background: var(--card);
+  color: var(--ink);
+  font: inherit;
+  font-weight: 700;
+  cursor: pointer;
+  box-shadow: 0 2px 8px var(--sh);
+  display: flex;
+  align-items: center;
+  gap: 5px;
+  transition: transform 0.25s ease, opacity 0.25s ease;
+}
+
+.fab.hide-top {
+  transform: translateY(-80px);
+  opacity: 0;
+  pointer-events: none;
+}
+
+.fab.admin-btn {
+  left: 14px;
+  right: auto;
+  background: var(--pri);
+  color: #fff;
+  border-color: var(--pri2);
+}
+
+.fab.admin-btn.logged {
+  background: #2e7d32;
+  border-color: #1b5e20;
+}
+
+.notif-pill {
+  background: #FFD54F;
+  color: #3B1818;
+  border-radius: 99px;
+  padding: 1px 7px;
+  font-size: 11px;
+  font-weight: 800;
+}
+
+.ad-card {
+  background: var(--bg);
+  border: 1.5px solid var(--line);
+  border-radius: 12px;
+  padding: 10px;
+  margin-bottom: 8px;
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+
+.ad-row {
+  display: flex;
+  gap: 6px;
+  align-items: center;
+  flex-wrap: wrap;
+}
+
+.tabs-ad {
+  display: flex;
+  gap: 6px;
+  margin-bottom: 12px;
+  border-bottom: 2px solid var(--line);
+  padding-bottom: 8px;
+  flex-wrap: wrap;
+}
+
+.tabs-ad button {
+  flex: 1;
+  min-width: 90px;
+  padding: 8px 6px;
+  border-radius: 8px;
+  border: none;
+  background: var(--bg);
+  color: var(--ink);
+  font-weight: 700;
+  font-size: 12px;
+  cursor: pointer;
+}
+
+.tabs-ad button.act {
+  background: var(--pri);
+  color: #fff;
+}
+
+.pay-box {
+  background: var(--acc);
+  border: 1.5px solid var(--pri);
+  border-radius: 12px;
+  padding: 10px 12px;
+  margin: 8px 0;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  flex-wrap: wrap;
+}
+
+/* ป๊อปอัพเริ่มต้น 2 หัวข้อ: แอปพรีเมียม กับ เกม Hay Day */
+.portal-mask {
+  position: fixed;
+  inset: 0;
+  background: rgba(45, 10, 10, 0.8);
+  backdrop-filter: blur(5px);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  z-index: 35;
+  padding: 16px;
+}
+
+.portal-mask.hidden {
+  display: none;
+}
+
+.portal-box {
+  background: var(--card);
+  border: 3px solid var(--pri);
+  border-radius: 22px;
+  padding: 24px 20px;
+  width: 100%;
+  max-width: 430px;
+  text-align: center;
+  box-shadow: 0 16px 40px rgba(0, 0, 0, 0.35);
+  animation: pop 0.35s ease;
+}
+
+.portal-grid {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 12px;
+  margin-top: 18px;
+}
+
+.portal-card {
+  background: var(--bg);
+  border: 2.5px solid var(--line);
+  border-radius: 16px;
+  padding: 20px 10px;
+  cursor: pointer;
+  transition: 0.18s;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 6px;
+  color: var(--ink);
+  font: inherit;
+}
+
+.portal-card:hover {
+  border-color: var(--pri);
+  background: color-mix(in srgb, var(--pri) 10%, var(--card));
+  transform: translateY(-3px);
+}
+
+.portal-card .p-ic {
+  font-size: 40px;
+  line-height: 1.1;
+}
+
+.portal-card .p-title {
+  font-size: 16px;
+  font-weight: 800;
+  color: var(--pri);
+}
+
+.portal-card .p-sub {
+  font-size: 11px;
+  color: var(--mut);
+  font-weight: 600;
+}
+
+@media (max-width: 420px) {
+  .portal-grid {
+    grid-template-columns: 1fr;
+  }
+}
+</style>
+</head>
+<body>
+<!-- ป๊อปอัพเริ่มต้น 2 หัวข้อ -->
+<div class="portal-mask" id="portal">
+  <div class="portal-box">
+    <div style="font-size:40px">🍓</div>
+    <h2 style="margin:6px 0 4px;color:var(--pri);font-size:24px">Nokrakgay</h2>
+    <p style="margin:0;color:var(--mut);font-size:13px;font-weight:600">ร้านค้าไอเท็มเกม Hay Day และ แอปพรีเมียม<br>เลือกหมวดหมู่หลักที่ต้องการเข้าใช้งาน</p>
+    <div class="portal-grid">
+      <button class="portal-card" onclick="selectMainSection('app')">
+        <span class="p-ic">📱</span>
+        <span class="p-title">แอปพรีเมียม</span>
+        <span class="p-sub">Canva · VIU · อ้ายฉีอี้</span>
+      </button>
+      <button class="portal-card" onclick="selectMainSection('hayday')">
+        <span class="p-ic">🌾</span>
+        <span class="p-title">เกม Hay Day</span>
+        <span class="p-sub">ไอเท็ม วัตถุดิบ เหรียญ อัพ</span>
+      </button>
+    </div>
+  </div>
+</div>
+
+<div class="closed-alert" id="closed-banner">⛔ ขณะนี้ร้านปิดรับออเดอร์ชั่วคราว — เปิดให้บริการ 10:00 - 20:00 ทุกวัน</div>
+
+<header>
+  <div class="logo">🍓</div>
+  <h1>Nokrakgay</h1>
+  <p class="slogan" id="shop-slogan">ร้านค้าไอเท็มเกม Hay Day และ แอปพรีเมียม</p>
+  <div class="status-row">
+    <span class="st-badge" id="st">● เปิดรับออเดอร์</span>
+    <span class="hours-anim"><span class="clk">⏰</span> เปิด 10:00 - 20:00 ทุกวัน</span>
+  </div>
+  <div class="main-switch">
+    <button class="back-portal" onclick="openPortal()">🏠 เลือกหัวข้อหลัก</button>
+    <button id="sw-app" onclick="selectMainSection('app')">📱 แอปพรีเมียม</button>
+    <button id="sw-hayday" onclick="selectMainSection('hayday')">🌾 เกม Hay Day</button>
+  </div>
+</header>
+
+<div class="news"><span id="shop-news">📢 ใส่ใจทุกออเดอร์จ้า</span></div>
+<nav id="tabs"></nav>
+<div class="tools" id="tools"></div>
+<main id="main"></main>
+
+<footer>
+  © Nokrakgay · <a href="#admin" style="color:inherit;font-weight:700" onclick="adminEntry();return false">เข้าสู่ระบบแอดมิน</a>
+</footer>
+
+<div class="bar">
+  <div class="sm">
+    <div id="cnt">0 ชิ้น</div>
+    <div id="minmsg">⚠️ สั่งซื้อขั้นต่ำ 1 ชิ้นต่อรายการ</div>
+  </div>
+  <div class="tot" id="tot">0 ฿</div>
+  <button class="btn g" id="btn-cart" onclick="openCart()">รายการสั่งซื้อ</button>
+  <button class="btn" id="btn-confirm" onclick="openCart()">ยืนยัน</button>
+</div>
+
+<button class="fab admin-btn" id="adb" onclick="adminEntry()">⚙️ แอดมิน <span class="notif-pill" id="notif-cnt" style="display:none">0</span></button>
+<button class="fab" id="th" onclick="toggleTheme()">🌓</button>
+
+<script id="cfg" type="application/json">{"pass":"100950","open":true,"news":"📢 ใส่ใจทุกออเดอร์จ้า","webhook":"","musicUrl":"","fbName":"Cxllmq Pxtrqck","customData":null,"orders":[]}</script>
+
+<div id="toast"></div>
+<div class="mask" id="m"><div class="box" id="mb"></div></div>
+
+<script type="module">
+import { initializeApp } from "https://www.gstatic.com/firebasejs/11.6.1/firebase-app.js";
+import { getAuth, signInAnonymously, signInWithCustomToken } from "https://www.gstatic.com/firebasejs/11.6.1/firebase-auth.js";
+import { getFirestore, doc, setDoc, onSnapshot } from "https://www.gstatic.com/firebasejs/11.6.1/firebase-firestore.js";
+
+// For Firebase JS SDK v7.20.0 and later, measurementId is optional
+const firebaseConfig = {
+  apiKey: "AIzaSyCeamklH_hqnYPPFVv7eQdtQQOlqJ4LoIU",
+  authDomain: "rakgay-6cca8.firebaseapp.com",
+  projectId: "rakgay-6cca8",
+  storageBucket: "rakgay-6cca8.firebasestorage.app",
+  messagingSenderId: "914075434438",
+  appId: "1:914075434438:web:7db3619cfffc4911ea06c7",
+  measurementId: "G-207CPNQ94Q"
+};
+
+let db = null;
+let auth = null;
+const appId = typeof __app_id !== "undefined" ? __app_id : "rakgay-6cca8";
+
+window.cloudSync = {
+  ready: false,
+  save: async (cfgObj) => {
+    try {
+      if (!auth || !auth.currentUser || !db) return;
+      const storeRef = doc(db, "artifacts", appId, "public", "data", "store_settings", "main");
+      await setDoc(storeRef, { payload: JSON.stringify(cfgObj), updatedAt: Date.now() });
+    } catch (e) {
+      console.error("Cloud save error:", e);
+    }
+  }
+};
+
+(async () => {
+  try {
+    const app = initializeApp(firebaseConfig);
+    auth = getAuth(app);
+    db = getFirestore(app);
+    if (typeof __initial_auth_token !== "undefined" && __initial_auth_token) {
+      await signInWithCustomToken(auth, __initial_auth_token);
+    } else {
+      await signInAnonymously(auth);
+    }
+    window.cloudSync.ready = true;
+    const storeRef = doc(db, "artifacts", appId, "public", "data", "store_settings", "main");
+    onSnapshot(storeRef, (snap) => {
+      if (snap.exists() && snap.data().payload) {
+        try {
+          const remoteCfg = JSON.parse(snap.data().payload);
+          if (typeof window.applyRemoteConfig === "function") {
+            window.applyRemoteConfig(remoteCfg);
+          }
+        } catch (err) {
+          console.error("Parse remote config error:", err);
+        }
+      }
+    }, (error) => {
+      console.error("Snapshot error:", error);
+    });
+  } catch (err) {
+    console.error("Firebase init error:", err);
+  }
+})();
+</script>
+
+<script>
+// ==========================================
+// ข้อมูลสินค้าและการตั้งค่าหลักของร้าน
+// ==========================================
+const LOCKED_PROMPTPAY = "0986042895";
+const SELLER_NAME = "กนกพร ชัยดา";
+const MIN_HAYDAY_QTY = 1;
+const mk = (a) => a.map(([n, l, i, p, tag]) => ({ n, l, i, p, tag: tag || "" }));
+
+const ALL_HD = "เลื่อย|ขวาน|ไดนาไมต์|สลักเกลียว|แผ่นไม้|เทปกาว|สกรู|แผ่นไม้ตกแต่ง|ตะปู|ขนมปัง|พลั่ว|ถังทีเอ็นที|ครีม|ขนมปังข้าวโพด|น้ำตาลทรายแดง|ข้าวโพดคั่ว|เนย|แพนเค้ก|คุกกี้|เบคอนและไข่|ชีส|น้ำตาลทรายขาว|พายแครอท|พายฟักทอง|ข้าวโพดคั่วเนย|เสื้อสเวตเตอร์|น้ำเชื่อม|แฮมเบอร์เกอร์|พายเบคอน|ผ้าฝ้าย|มัฟฟินราสเบอร์รี|หมวกไหมพรมสีน้ำเงิน|เสื้อเชิ้ตผ้าฝ้าย|เสื้อสเวตเตอร์สีน้ำเงิน|กางเกงหนังสัตว์|เค้กแครอท|ค้อนหัวโต|หลักปักเขต|โฉนดที่ดิน|เค้กครีม|เค้กเบอร์รีแดง|ชีสเค้ก|แท่งเงิน|ข้าวโพดคั่วพริก|ชุดเดรสสีม่วง|แท่งทองคำ|แท่งแพลทินัม|มัฟฟินแบล็กเบอร์รี|น้ำแครอท|เบอร์เกอร์ปลา|เนื้อปลาแล่|พายแอปเปิล|พายปลา|น้ำแอปเปิล|ไอศกรีมวานิลลา|มะเขือเทศอบ|น้ำเชอร์รี|น้ำมะเขือเทศ|น้ำเบอร์รี|ชีสเค้กบลูเบอร์รี|พิซซ่า|ชีสนมแพะ|ถ่านหินบริสุทธิ์|ไอศกรีมแท่งเชอร์รี|อีเต้อ|มันฝรั่งอบ|เค้กสตรอว์เบอร์รี|แยมแอปเปิล|อาหารอบหม้อดิน|เค้กช็อกโกแลต|แยมราสเบอร์รี|พิซซ่ารสเผ็ด|แยมแบล็กเบอร์รี|เค้กมันฝรั่งเฟต้า|แยมเชอร์รี|กำไลข้อมือ|ขนมปังมันฝรั่ง|ไอศกรีมช็อกโกแลต|สร้อยคอ|น้ำผึ้ง|พายคนเลี้ยงแกะ|ข้าวโพดคั่วน้ำผึ้ง|แหวนเพชร|ปลาและมันฝรั่งทอด|กำไลเหล็ก|เค้กแอปเปิลน้ำผึ้ง|เอสเปรสโซ|ลาเต้|ข้าวโพดคั่วช็อกโกแลต|หางล็อบสเตอร์|พิซซ่าทะเลรวม|มอคค่า|แผ่นประคบผ่อนคลาย|มอคค่าราสเบอร์รี|ซุปล็อบสเตอร์|ช็อกโกแลตร้อน|ซุปมะเขือเทศ|ล็อบสเตอร์เสียบไม้|ผ้าพันคอสีแดง|ขี้ผึ้ง|เทียนหอมสตรอว์เบอร์รี|คีชหน่อไม้ฝรั่ง|ซุปฟักทอง|ช่อดอกไม้สไตล์ชนบท|ไอศกรีมงา|แยมสตรอว์เบอร์รี|ขนเป็ด|หมอน|ซุปหน่อไม้ฝรั่ง|แอปเปิลเคลือบคาราเมล|น้ำสับปะรด|เทียนหอมราสเบอร์รี|ทอฟฟี่|ซุปปลา|เค้กแฟนซี|ช็อกโกแลต|ซีอิ๊ว|ซูชิโรล|อมยิ้ม|สลัดเฟต้า|ผ้าห่ม|ซูชิล็อบสเตอร์|ขนมปังกระเทียม|เยลลีถั่ว|น้ำมันมะกอก|เบเกิลผัก|คาราเมลลาเต้|มายองเนส|สลัดเบคอนผักกาดและมะเขือเทศ|ถั่วลิสงเคลือบน้ำผึ้ง|ซูชิไข่|ขนมธัญพืชรวม|สลัดอาหารทะเล|สมูทตีเบอร์รี|พายช็อกโกแลต|ซุปกะหล่ำปลี|เค้กสับปะรด|ช่อดอกไม้สีสดใส|ขนมปังปิ้งเบคอน|ดิปมะกอก|ครีมเลมอน|แซนด์วิชไข่|สมูทตีสีเขียว|พายเลมอน|หน่อไม้ฝรั่งย่าง|สลัดพาสต้า|พาสต้าสด|หัวหอมย่าง|มิลค์เชกเนยถั่ว|เค้กเลมอน|น้ำมันหอมระเหยเลมอน|ข้าวผัด|ซอสมะเขือเทศ|ขนมปังหน้าเนยน้ำผึ้ง|สมูทตีโยเกิร์ต|สมูทตีแตงกวา|หมวกทรงระฆัง|ชัทนีย์บลูเบอร์รี|แซนด์วิชเนยถั่วและแยม|ผ้าคลุมไหล่ลายดอกไม้|น้ำส้ม|ผักฤดูหนาว|ซุปหัวหอม|เทียนหอมเลมอน|หมวกทรงสูง|น็อกคี|ช่อดอกไม้อันสง่างาม|ซุปก๋วยเตี๋ยว|เส้นก๋วยเตี๋ยวข้าว|แยมส้มมาร์มาเลด|ถาดผักรวม|หมวกกันแดด|ลาซานญ่าผัก|น้ำมันหอมระเหยคาโมมายล์|สลัดกะหล่ำปลี|สายไหม|ฮอตดอก|สลัดบีทรูท|ทาร์ตพีช|โดนัทธรรมดา|ซูชิโรลขนาดใหญ่|ฮอตดอกเต้าหู้|ไข่เจียวหลากสี|ซอสซัลซ่า|ทาโก้|ขนมงาแท่ง|อัฟโฟกาโต้|ซอร์เบตส้ม|ซุปมันฝรั่ง|ปอเปี๊ยะสด|คอร์นดอก|ปลารสเผ็ด|โดนัทเคลือบน้ำตาล|แยมพีช|ไข่เจียวชีส|แซนด์วิชแตงกวา|พาสต้าล็อบสเตอร์|ทาโก้ปลา|พริกหยวกยัดไส้|น้ำมันหอมระเหยขิง|ไข่เจียวฤดูใบไม้ผลิ|ฮอตดอกหัวหอม|ชาเขียว|ฟองดูว์ช็อกโกแลต|ซุปพริกหวาน|ชานม|โดนัทกรอบ|สลัดผลไม้|เคซาดีญา|ไอศกรีมพีช|ข้าวไข่เจียว|พาสต้าคาร์โบนารา|พาสต้าบรอกโคลี|ชาน้ำผึ้ง|สบู่น้ำผึ้ง|โลชั่นเลมอน|เทียนหอมหลากสี|น้ำองุ่น|สลัดฤดูร้อน|แซนด์วิชหัวหอมชีส|ไอศกรีมมินต์|แยมองุ่น|น้ำมันหอมระเหยมินต์|ฟองดูว์เบคอน|ก๋วยเตี๋ยวราดซอสถั่ว|คุกกี้ขิง|โดนัทครีม|มงกุฎดอกไม้|ชาเลมอน|เฟรนช์ฟรายส์เบคอน|ซุปบรอกโคลี|ไข่เจียวมันฝรั่ง|พาสต้ารสเผ็ด|นาโชส์|โดนัทเบคอน|น้ำเสาวรส|ลาเต้กล้วยเย็น|สมูทตีรวมรส|ชาแอปเปิลขิง|สลัดเห็ด|ผัดเต้าหู้|เค้กผลไม้|ชาส้ม|มะเขือม่วงย่าง|ช่อดอกไม้ลูกกวาด|ขนมปังกล้วย|พายชิ้นเล็ก|ฟองดูว์ชีส|ผักดอง|ช่อดอกไม้วันเกิด|พายเสาวรส|น้ำแตงโม|ขนมปังปิ้งชีสนมแพะ|ชาเย็น|สมูทตีงาดำ|สบู่ขัดผิว|โดนัทสอดไส้|ช่อดอกไม้อ่อนโยน|แพนเค้กกล้วย|กาชงชา|แยมพลัม|โรลช็อกโกแลต|ปลากระป๋อง|ฮุมมูส|เทียนหอมลายดอกไม้|ปลาเสียบไม้|แยมเสาวรส|ต้นไม้ในกระถาง|บานานาสปลิต|พายอบเห็ด|น้ำมะม่วง|ชามินต์|พริกชุบแป้งทอด|กิมจิ|ฟาลาเฟล|จี้ดอกไม้|มะเขือม่วงอบชีส|มาส์กหน้าน้ำผึ้ง|แก้วดินเผา|ฟัดจ์เข้มข้น|ช็อกโกแลตบาร์ทอด|น้ำสลัดรสเปรี้ยว|ฟองดูว์ทรอปิคอล|สมูทตีโกโก้|ชาคาโมมายล์|พาสต้าเห็ด|มาการอง|ผลไม้อบแห้ง|ฟัดจ์มินต์|ไอศกรีมมะพร้าว|สมูทตีพลัม|ซาโมซ่า|โยเกิร์ตธรรมชาติ|ซุปเห็ด|ฟัดจ์พริก|สมูทตีทรอปิคอล|น้ำฝรั่ง|ซอสผลไม้ฝรั่ง|โยเกิร์ตสตรอว์เบอร์รี|ช่อดอกไม้ผัก|สตูถั่วลูกไก่|ซอร์เบตผลไม้|ชาทับทิม|ฟัดจ์เลมอน|เค้กทับทิม|แรปฮุมมูส|โยเกิร์ตทรอปิคอล|สตูพริก|คัพเค้กธรรมดา|คัพเค้กฝรั่ง|ข้าวปั้น|เครื่องกระจายกลิ่นหอมสดชื่น|ฟัดจ์ถั่วลิสง|สตูฤดูหนาว|คัพเค้กทรอปิคอล|น้ำหอมกลิ่นสดชื่น|คัพเค้กคุกกี้|วาฟเฟิลธรรมดา|วาฟเฟิลเบอร์รี|เครื่องกระจายกลิ่นหอมผ่อนคลาย|สลัดส้ม|วาฟเฟิลช็อกโกแลต|วาฟเฟิลบลูเบอร์รี".split("|");
+const TOOL_SET = new Set("เลื่อย|ขวาน|พลั่ว|ไดนาไมต์|ถังทีเอ็นที|อีเต้อ".split("|"));
+const MAT_SET = new Set("ครีม|น้ำตาลทรายแดง|เนย|ชีส|น้ำตาลทรายขาว|น้ำเชื่อม|ผ้าฝ้าย|น้ำผึ้ง|เนื้อปลาแล่|ถ่านหินบริสุทธิ์|ชีสนมแพะ|ขี้ผึ้ง|ขนเป็ด|ซีอิ๊ว|น้ำมันมะกอก|มายองเนส|ซอสมะเขือเทศ|ซอสซัลซ่า|เส้นก๋วยเตี๋ยวข้าว|พาสต้าสด|แท่งเงิน|แท่งทองคำ|แท่งแพลทินัม".split("|"));
+const DROP_SET = new Set("สลักเกลียว|แผ่นไม้|เทปกาว|สกรู|แผ่นไม้ตกแต่ง|ตะปู|ค้อนหัวโต|หลักปักเขต|โฉนดที่ดิน".split("|"));
+const mkHdGen = (arr, ic) => arr.map((n) => ({ n, i: ic, p: 1, tag: "" }));
+
+const DEFAULT_DATA = {
+  snack: mkHdGen(ALL_HD.filter((n) => !TOOL_SET.has(n) && !MAT_SET.has(n) && !DROP_SET.has(n)), "🍰"),
+  mat: mkHdGen(ALL_HD.filter((n) => MAT_SET.has(n)), "🧈"),
+  tool: mkHdGen(ALL_HD.filter((n) => TOOL_SET.has(n)), "🪓"),
+  coin: mk([["เหรียญ Hay Day 1,000,000", 0, "🪙", 20, "1,000,000 เหรียญ"]]).map((x) => ({ ...x, minLv: 40 })),
+  up: mk([
+    ["โรงนา", 0, "🏚️", 30, "ของอัพโรงนา"],
+    ["ยุ้งฉาง", 0, "🏠", 30, "ของอัพยุ้งฉาง"],
+    ["ขยายที่ดิน", 0, "🗺️", 40, "ของอัพที่ดิน"]
+  ]),
+  premium: mk([
+    ["Canva เมลลูกค้า", 0, "🎨", 10, "เมลลูกค้า"],
+    ["VIU 30 วัน หาร 4", 0, "📺", 10, "30 วัน หาร 4"],
+    ["อ้ายฉีอี้ 30 วัน พรีเมียม หาร 6", 0, "🎬", 20, "30 วัน พรีเมียม หาร 6"],
+    ["อ้ายฉีอี้ 30 วัน พรีเมียม หาร 4", 0, "🎬", 45, "30 วัน พรีเมียม หาร 4"]
+  ])
+};
+
+const SECTIONS = {
+  hayday: {
+    label: "🌾 เกม Hay Day",
+    slogan: "ร้านค้าไอเท็มเกม Hay Day",
+    tabs: [
+      ["snack", "🍰 ขนม"],
+      ["mat", "🧈 วัตถุดิบ"],
+      ["tool", "💣 อุปกรณ์ทำลายล้าง"],
+      ["coin", "🪙 เหรียญ"],
+      ["up", "⬆️ ของอัพ"]
+    ]
+  },
+  app: {
+    label: "📱 แอปพรีเมียม",
+    slogan: "ร้านค้าแอปพรีเมียม",
+    tabs: [
+      ["premium", "✨ แอปพรีเมียม"]
+    ]
+  }
+};
+
+// โหลดการตั้งค่าเริ่มต้นอย่างปลอดภัย
+let CFG = { pass: "100950", open: true, news: "📢 ใส่ใจทุกออเดอร์จ้า", webhook: "", customData: null, orders: [] };
+try {
+  const cfgEl = document.getElementById("cfg");
+  if (cfgEl && cfgEl.textContent) {
+    const parsedCfg = JSON.parse(cfgEl.textContent);
+    CFG = { ...CFG, ...parsedCfg };
+  }
+} catch (e) {
+  console.error("Config parse fallback:", e);
+}
+const LS_KEY = "nokrakgay_cfg_v1";
+function persistLocal() {
+  try { localStorage.setItem(LS_KEY, JSON.stringify(CFG)); } catch (_) {}
+}
+try {
+  const saved = JSON.parse(localStorage.getItem(LS_KEY) || "null");
+  if (saved && typeof saved === "object") CFG = { ...CFG, ...saved };
+} catch (_) {}
+if (!Array.isArray(CFG.orders)) CFG.orders = [];
+let DATA = CFG.customData ? CFG.customData : JSON.parse(JSON.stringify(DEFAULT_DATA));
+
+let mainSection = "hayday";
+let tab = "snack";
+let q = "";
+let cart = {};
+let cust = { name: "", ch: "LINE", contact: "", tag: "" };
+let isAdmin = false;
+let adminPanelTab = "orders";
+let adminCatTab = "snack";
+let adminSearch = "";
+let slipDataUrl = "";
+let slipFileName = "";
+let lastSeenOrderCount = CFG.orders.length;
+let bgAudioEl = null;
+
+const $ = (id) => document.getElementById(id);
+const esc = (s) => String(s ?? "").replace(/[&<>"']/g, (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c]));
+const ic = (x) => x.img ? `<img src="${esc(x.img)}" alt="" style="width:46px;height:46px;object-fit:contain;border-radius:8px">` : esc(x.i || "📦");
+const hasStock = (x) => typeof x.stock === "number" && !isNaN(x.stock);
+const soldOut = (x) => !!x.oos || (hasStock(x) && x.stock <= 0);
+const isHdMinCat = (t) => ["snack", "mat", "tool"].includes(t);
+const isHdGridCat = (t) => ["snack", "mat", "tool", "up"].includes(t);
+const key = (t, i) => t + ":" + i;
+const fmt = (n) => (Math.round(n * 100) / 100).toLocaleString("th-TH");
+const tc = (k) => Object.entries(cart).filter(([a]) => a.startsWith(k + ":")).reduce((a, [, n]) => a + n, 0);
+
+let toastTimer;
+function toast(msg) {
+  const t = $("toast");
+  if (!t) return;
+  t.textContent = msg;
+  t.classList.add("show");
+  clearTimeout(toastTimer);
+  toastTimer = setTimeout(() => t.classList.remove("show"), 2200);
+}
+
+function syncBackgroundMusic() {
+  const url = (CFG.musicUrl || "").trim();
+  if (!url) {
+    if (bgAudioEl) {
+      bgAudioEl.pause();
+      bgAudioEl.removeAttribute("src");
+    }
+    return;
+  }
+  try {
+    if (!bgAudioEl) {
+      bgAudioEl = new Audio();
+      bgAudioEl.loop = true;
+      bgAudioEl.volume = 0.35;
+    }
+    if (bgAudioEl.src !== url) {
+      bgAudioEl.src = url;
+    }
+    bgAudioEl.play().catch(() => {});
+  } catch (e) {
+    console.error("Background music error:", e);
+  }
+}
+
+document.addEventListener("click", () => {
+  if ((CFG.musicUrl || "").trim() && bgAudioEl && bgAudioEl.paused) {
+    bgAudioEl.play().catch(() => {});
+  }
+}, { passive: true });
+
+function playAlertBeep() {
+  try {
+    const AudioCtx = window.AudioContext || window.webkitAudioContext;
+    if (!AudioCtx) return;
+    const ctx = new AudioCtx();
+    const osc = ctx.createOscillator();
+    const gain = ctx.createGain();
+    osc.type = "sine";
+    osc.frequency.setValueAtTime(880, ctx.currentTime);
+    gain.gain.setValueAtTime(0.12, ctx.currentTime);
+    osc.connect(gain);
+    gain.connect(ctx.destination);
+    osc.start();
+    osc.stop(ctx.currentTime + 0.18);
+  } catch (_) {}
+}
+
+function updateNotifBadge() {
+  const unread = Math.max(0, (CFG.orders || []).length - lastSeenOrderCount);
+  const pill = $("notif-cnt");
+  if (!pill) return;
+  if (isAdmin && unread > 0) {
+    pill.textContent = unread;
+    pill.style.display = "inline-block";
+  } else {
+    pill.style.display = "none";
+  }
+}
+
+window.applyRemoteConfig = function (remoteCfg) {
+  try {
+    const prevLen = (CFG.orders || []).length;
+    CFG = { ...CFG, ...remoteCfg };
+    if (!Array.isArray(CFG.orders)) CFG.orders = [];
+    DATA = CFG.customData ? CFG.customData : JSON.parse(JSON.stringify(DEFAULT_DATA));
+    persistLocal();
+
+    if (CFG.orders.length > prevLen && isAdmin) {
+      playAlertBeep();
+      toast("🔔 มีออเดอร์และสลิปใหม่เข้ามา!");
+    }
+    updateNotifBadge();
+    applyShopConfig();
+    syncBackgroundMusic();
+    tabs();
+    grid();
+    sum();
+  } catch (err) {
+    console.error("Apply remote config error:", err);
+  }
+};
+
+function applyShopConfig() {
+  const sec = SECTIONS[mainSection] || SECTIONS.hayday;
+  if ($("shop-slogan")) $("shop-slogan").textContent = sec.slogan;
+  if ($("sw-app")) $("sw-app").classList.toggle("act", mainSection === "app");
+  if ($("sw-hayday")) $("sw-hayday").classList.toggle("act", mainSection === "hayday");
+
+  if (CFG.news && $("shop-news")) {
+    $("shop-news").textContent = CFG.news;
+  }
+
+  const isOpen = CFG.open !== false;
+  const st = $("st");
+  const banner = $("closed-banner");
+  const btnCart = $("btn-cart");
+  const btnConfirm = $("btn-confirm");
+
+  if (!isOpen) {
+    if (st) {
+      st.textContent = "● ปิดรับออเดอร์";
+      st.classList.add("closed");
+    }
+    if (banner) banner.classList.add("show");
+    if (btnCart) btnCart.disabled = true;
+    if (btnConfirm) btnConfirm.disabled = true;
+  } else {
+    if (st) {
+      st.textContent = "● เปิดรับออเดอร์";
+      st.classList.remove("closed");
+    }
+    if (banner) banner.classList.remove("show");
+    if (btnCart) btnCart.disabled = false;
+    if (btnConfirm) btnConfirm.disabled = false;
+  }
+
+  const adb = $("adb");
+  if (adb) {
+    adb.classList.toggle("logged", isAdmin);
+  }
+  updateNotifBadge();
+}
+
+function openPortal() {
+  const portal = $("portal");
+  if (portal) portal.classList.remove("hidden");
+}
+
+function selectMainSection(secKey) {
+  mainSection = SECTIONS[secKey] ? secKey : "hayday";
+  q = "";
+  const sec = SECTIONS[mainSection];
+  if (!sec.tabs.some(([k]) => k === tab)) {
+    tab = sec.tabs[0][0];
+  }
+  const portal = $("portal");
+  if (portal) portal.classList.add("hidden");
+  applyShopConfig();
+  tabs();
+  render();
+  sum();
+}
+
+function tabs() {
+  const sec = SECTIONS[mainSection] || SECTIONS.hayday;
+  const minMsg = $("minmsg");
+  if (minMsg) minMsg.style.display = isHdMinCat(tab) ? "" : "none";
+  if ($("tabs")) {
+    $("tabs").innerHTML = sec.tabs.map(([k, label]) => {
+      const c = tc(k);
+      return `<button class="${k === tab ? "act" : ""}" onclick="setTab('${k}')">${label}${c ? ` <span class="bd">${c}</span>` : ""}</button>`;
+    }).join("");
+  }
+}
+
+function setTab(k) {
+  tab = k;
+  q = "";
+  tabs();
+  render();
+}
+
+function render() {
+  const showSearch = isHdMinCat(tab) || mainSection === "app";
+  if ($("tools")) {
+    $("tools").innerHTML = showSearch
+      ? `<input type="search" placeholder="🔍 ค้นหาสินค้าในหมวดนี้..." value="${esc(q)}" oninput="q=this.value;grid()">`
+      : "";
+  }
+  if ($("main")) {
+    $("main").innerHTML = `<div class="${isHdGridCat(tab) ? "grid" : "wide"}" id="g"></div>`;
+  }
+  grid();
+}
+
+function grid() {
+  const g = $("g");
+  if (!g) return;
+  if (!DATA[tab]) DATA[tab] = [];
+  let list = DATA[tab].map((x, idx) => ({ ...x, idx }));
+
+  if (q.trim()) {
+    list = list.filter((x) => x.n.toLowerCase().includes(q.toLowerCase()));
+  }
+
+  if (!list.length) {
+    g.innerHTML = '<div class="empty">ไม่พบสินค้าในหมวดนี้</div>';
+    return;
+  }
+
+  if (isHdGridCat(tab)) {
+    g.innerHTML = list.map((x) => {
+      const k = key(tab, x.idx);
+      const n = cart[k] || 0;
+      const oos = soldOut(x);
+      const priceText = tab === "up"
+        ? `${fmt(x.p)} ฿ / ชิ้น`
+        : `${fmt(x.p / 10)}฿ / ชิ้น · ${fmt(x.p)}฿ (10ชิ้น)`;
+      const showMinWarn = isHdMinCat(tab) && n > 0 && n < MIN_HAYDAY_QTY;
+
+      return `<div class="it ${n && !oos ? "has" : ""} ${oos ? "oos" : ""}">
+        ${x.l ? `<span class="lv">LV ${x.l}</span>` : ""}
+        ${hasStock(x) ? `<span class="stk ${x.stock <= 0 ? "zero" : ""}">เหลือ ${fmt(x.stock)}</span>` : ""}
+        ${isAdmin ? `<button class="edit-badge" onclick="openEditItemModal('${tab}', ${x.idx})">✏️ แก้</button>` : ""}
+        <div class="ic">${ic(x)}</div>
+        <div class="nm">${esc(x.n)}</div>
+        <div class="pr">${priceText}</div>
+        ${oos ? `<div class="oos-tag">❌ สินค้าหมด</div>` : ""}
+        <div class="q">
+          <button ${oos ? "disabled" : `onclick="chg('${k}',-1)"`}>−</button>
+          <b>${oos ? 0 : n}</b>
+          <button ${oos ? "disabled" : `onclick="chg('${k}',1)"`}>+</button>
+        </div>
+        ${!oos && n ? `<div class="cn ${showMinWarn ? "bad" : ""}">เลือกแล้ว ${n} ชิ้น${showMinWarn ? ` (ขั้นต่ำ ${MIN_HAYDAY_QTY})` : ""}</div>` : ""}
+      </div>`;
+    }).join("");
+  } else {
+    g.innerHTML = '<div class="big">' + list.map((x) => {
+      const k = key(tab, x.idx);
+      const n = cart[k] || 0;
+      const oos = soldOut(x);
+
+      return `<div class="it ${n && !oos ? "has" : ""} ${oos ? "oos" : ""}">
+        ${hasStock(x) ? `<span class="stk ${x.stock <= 0 ? "zero" : ""}">เหลือ ${fmt(x.stock)}</span>` : ""}
+        ${isAdmin ? `<button class="edit-badge" onclick="openEditItemModal('${tab}', ${x.idx})">✏️ แก้ไข</button>` : ""}
+        <div class="ic">${ic(x)}</div>
+        <div class="nm">${esc(x.n)}</div>
+        ${x.tag ? `<span class="tg">${esc(x.tag)}</span>` : ""}
+        ${x.minLv ? `<div class="lvreq">⚠️ เลเวล ${esc(x.minLv)} ขึ้นไปเท่านั้น</div>` : ""}
+        <div class="cost">${fmt(x.p)} ฿</div>
+        ${oos ? `<div class="oos-tag">❌ สินค้าหมด</div>` : ""}
+        <div class="q">
+          <button ${oos ? "disabled" : `onclick="chg('${k}',-1)"`}>−</button>
+          <b>${oos ? 0 : n}</b>
+          <button ${oos ? "disabled" : `onclick="chg('${k}',1)"`}>+</button>
+        </div>
+        ${!oos && n ? `<div class="cn">เลือกแล้ว ${n} ชิ้น</div>` : ""}
+      </div>`;
+    }).join("") + "</div>";
+  }
+}
+
+function chg(k, d) {
+  const [tt, ii] = k.split(":");
+  const it0 = DATA[tt]?.[+ii];
+  if (it0 && soldOut(it0)) {
+    toast("❌ สินค้านี้หมดชั่วคราว");
+    delete cart[k];
+    grid(); tabs(); sum();
+    return;
+  }
+  let n = Math.max(0, (cart[k] || 0) + d);
+  if (it0 && hasStock(it0) && n > it0.stock) {
+    n = it0.stock;
+    toast(`⚠️ ${it0.n} เหลือแค่ ${it0.stock} ชิ้น`);
+  }
+  if (n) cart[k] = n;
+  else delete cart[k];
+  grid();
+  tabs();
+  sum();
+  if (DATA[tt]?.[+ii]) {
+    toast(`${DATA[tt][+ii].n}: เลือกแล้ว ${n} ชิ้น`);
+  }
+}
+
+function cartItems() {
+  return Object.entries(cart).map(([k, qty]) => {
+    const [t, i] = k.split(":");
+    const x = DATA[t]?.[+i];
+    if (!x || soldOut(x)) return null;
+    const per = isHdMinCat(t) ? x.p / 10 : x.p;
+    return { n: x.n, qty, t, sub: per * qty, i: x.i, minLv: x.minLv || 0, isApp: t === "premium" || mainSection === "app" };
+  }).filter(Boolean);
+}
+
+function cartTotal() {
+  return cartItems().reduce((acc, item) => acc + item.sub, 0);
+}
+
+function sum() {
+  const totalQty = cartItems().reduce((acc, item) => acc + item.qty, 0);
+  if ($("cnt")) $("cnt").textContent = totalQty + " ชิ้น";
+  if ($("tot")) $("tot").textContent = fmt(cartTotal()) + " ฿";
+}
+
+function openCart() {
+  if (CFG.open === false) {
+    toast("⛔ ขณะนี้ร้านปิดรับออเดอร์ชั่วคราว");
+    return;
+  }
+  const items = cartItems();
+  const box = $("mb");
+  if (!box) return;
+  if (!items.length) {
+    box.innerHTML = '<h3>🛒 รายการสั่งซื้อ</h3><p style="color:var(--mut)">ยังไม่มีสินค้าในตะกร้าจ้า</p><button class="btn g" style="width:100%" onclick="closeM()">ปิดหน้าต่าง</button>';
+    show();
+    return;
+  }
+
+  const isAppOrder = items.every((x) => x.isApp);
+  const needLv = Math.max(0, ...items.map((x) => x.minLv || 0));
+
+  box.innerHTML = `<h3>🛒 รายการสั่งซื้อของคุณ</h3>
+    ${items.map((x) => `<div class="row"><span>${esc(x.i)} ${esc(x.n)} × ${x.qty}</span><b>${fmt(x.sub)} ฿</b></div>`).join("")}
+    <div class="fm">
+      <label>👤 ชื่อลูกค้า *</label>
+      <input placeholder="ชื่อของคุณ" value="${esc(cust.name)}" oninput="cust.name=this.value">
+      <label>📞 ช่องทางการติดต่อ *</label>
+      <select onchange="cust.ch=this.value">
+        <option ${cust.ch === "LINE" ? "selected" : ""}>LINE</option>
+        <option ${cust.ch === "Facebook" ? "selected" : ""}>Facebook</option>
+      </select>
+      <input placeholder="ID LINE / ชื่อหรือลิงก์ Facebook" value="${esc(cust.contact)}" oninput="cust.contact=this.value">
+      ${needLv ? `<label style="display:flex;align-items:flex-start;gap:8px;background:#FFF3CD;border:1.5px solid #E0A800;border-radius:10px;padding:10px;color:#7A4B00;font-weight:800;cursor:pointer">
+        <input type="checkbox" ${cust.lvok ? "checked" : ""} onchange="cust.lvok=this.checked" style="width:18px;height:18px;flex:none">
+        <span>⚠️ สินค้าในตะกร้าสำหรับเลเวล ${needLv} ขึ้นไปเท่านั้น — ฉันยืนยันว่าไอดีเกมของฉันเลเวล ${needLv}+ แล้ว</span>
+      </label>` : ""}
+      ${isAppOrder ? `
+        <div style="background:var(--acc);border:1.5px solid var(--pri);border-radius:10px;padding:10px;font-size:13px;line-height:1.5;color:var(--ink)">
+          📢 <b>แจ้งให้ทราบ:</b> กรุณาแอดมาที่ Facebook ของทางร้านนะจ๊ะ<br>
+          เฟสชื่อนี้: <b style="color:var(--pri2);font-size:14px">Cxllmq Pxtrqck</b>
+        </div>
+      ` : `
+        <label>🎮 แท็กเกม / อีเมลหรือบัญชีที่ใช้งาน *</label>
+        <input placeholder="เช่น #ABC123 หรืออีเมลแอป" value="${esc(cust.tag)}" oninput="cust.tag=this.value">
+      `}
+    </div>
+    <div class="row"><span>รวมทั้งหมด</span><b style="font-size:18px;color:var(--pri)">${fmt(cartTotal())} ฿</b></div>
+    <div style="display:flex;gap:8px;margin-top:12px">
+      <button class="btn g" onclick="closeM()">ปิด</button>
+      <button class="btn" style="flex:1" onclick="goPaymentStep()">ถัดไป: ชำระเงิน & แนบสลิป</button>
+    </div>`;
+  show();
+}
+
+function goPaymentStep() {
+  if (CFG.open === false) {
+    toast("⛔ ขณะนี้ร้านปิดรับออเดอร์ชั่วคราว");
+    return;
+  }
+  const items = cartItems();
+  const isAppOrder = items.every((x) => x.isApp);
+  const bad = items.filter((x) => isHdMinCat(x.t) && x.qty < MIN_HAYDAY_QTY);
+  if (bad.length) {
+    toast(`⚠️ สั่งซื้อขั้นต่ำ ${MIN_HAYDAY_QTY} ชิ้นต่อรายการ`);
+    return;
+  }
+  if (!cust.name.trim() || !cust.contact.trim() || (!isAppOrder && !cust.tag.trim())) {
+    toast("⚠️ กรุณากรอกข้อมูลติดต่อให้ครบถ้วน");
+    return;
+  }
+  const needLv = Math.max(0, ...items.map((x) => x.minLv || 0));
+  if (needLv && !cust.lvok) {
+    toast(`⚠️ กรุณาติ๊กยืนยันว่าเลเวลเกมของคุณ ${needLv} ขึ้นไป`);
+    return;
+  }
+  const effectiveTag = isAppOrder ? "แอด Facebook: Cxllmq Pxtrqck" : cust.tag.trim();
+
+  slipDataUrl = "";
+  slipFileName = "";
+  const orderNo = "NR" + Math.floor(10000 + Math.random() * 90000);
+  const totalAmount = cartTotal();
+  const summaryText =
+    `ออเดอร์ ${orderNo}\n` +
+    items.map((x) => `- ${x.n} x${x.qty}`).join("\n") +
+    (needLv ? `\nลูกค้ายืนยันเลเวลเกม ${needLv}+ แล้ว` : "") +
+    `\nชื่อ: ${cust.name}` +
+    `\nติดต่อ (${cust.ch}): ${cust.contact}` +
+    (isAppOrder ? `\nแจ้งลูกค้า: แอดมาที่ Facebook ชื่อ Cxllmq Pxtrqck` : `\nข้อมูลบัญชี/แท็ก: ${effectiveTag}`) +
+    `\nยอดรวม: ${fmt(totalAmount)} บาท\nพร้อมเพย์: ${LOCKED_PROMPTPAY} (${SELLER_NAME})`;
+
+  $("mb").innerHTML = `<h3>💳 ชำระเงิน & แนบสลิป</h3>
+    <div class="pay-box">
+      <div>
+        <div style="font-size:12px;color:var(--mut);font-weight:700">พร้อมเพย์ (ล็อกเลขบัญชี)</div>
+        <div style="font-size:13px;font-weight:700;color:var(--ink);margin-top:2px">ชื่อบัญชี: ${esc(SELLER_NAME)}</div>
+        <div style="font-size:18px;font-weight:800;color:var(--pri2)" id="pp-num">${LOCKED_PROMPTPAY}</div>
+      </div>
+      <button class="btn sm-btn" onclick="copyPromptPay()">คัดลอกเลขพร้อมเพย์</button>
+    </div>
+    <textarea id="tx" readonly>${esc(summaryText)}</textarea>
+    <div class="fm">
+      <label>🧾 แนบสลิปโอนเงิน (JPG, PNG ไม่เกิน 3MB)</label>
+      <input id="sf" type="file" accept="image/jpeg,image/png" onchange="handleSlipFile(this.files[0])">
+      <div id="sp"></div>
+      <div id="slipr" style="font-size:13px;font-weight:700;color:var(--pri)"></div>
+    </div>
+    <div style="display:flex;gap:8px;margin-top:8px">
+      <button class="btn g" onclick="openCart()">ย้อนกลับ</button>
+      <button class="btn" style="flex:1" onclick="submitOrderWithSlip('${orderNo}', ${totalAmount})">📤 ส่งออเดอร์ & แจ้งร้าน</button>
+    </div>`;
+}
+
+function copyPromptPay() {
+  try {
+    if (navigator.clipboard && navigator.clipboard.writeText) {
+      navigator.clipboard.writeText(LOCKED_PROMPTPAY).catch(() => {});
+    }
+    const inp = document.createElement("input");
+    inp.value = LOCKED_PROMPTPAY;
+    inp.style.position = "fixed";
+    inp.style.opacity = "0";
+    document.body.appendChild(inp);
+    inp.select();
+    document.execCommand("copy");
+    document.body.removeChild(inp);
+  } catch (_) {}
+  toast("✅ คัดลอกเลขพร้อมเพย์ " + LOCKED_PROMPTPAY + " แล้ว");
+}
+
+function handleSlipFile(file) {
+  if (!file) return;
+  if (!/^image\/(jpeg|png)$/.test(file.type) || file.size > 3 * 1024 * 1024) {
+    toast("⚠️ รองรับไฟล์ JPG หรือ PNG ขนาดไม่เกิน 3MB");
+    if ($("sf")) $("sf").value = "";
+    return;
+  }
+  slipFileName = file.name;
+  const reader = new FileReader();
+  reader.onload = (e) => {
+    const img = new Image();
+    img.onload = () => {
+      try {
+        const canvas = document.createElement("canvas");
+        const maxDim = 720;
+        let w = img.width;
+        let h = img.height;
+        if (w > h) {
+          if (w > maxDim) { h *= maxDim / w; w = maxDim; }
+        } else {
+          if (h > maxDim) { w *= maxDim / h; h = maxDim; }
+        }
+        canvas.width = Math.max(1, Math.round(w));
+        canvas.height = Math.max(1, Math.round(h));
+        const ctx = canvas.getContext("2d");
+        if (ctx) {
+          ctx.drawImage(img, 0, 0, canvas.width, canvas.height);
+          slipDataUrl = canvas.toDataURL("image/jpeg", 0.78);
+        }
+        if ($("sp")) $("sp").innerHTML = `<img src="${slipDataUrl}" alt="สลิปโอนเงิน" style="max-width:100%;max-height:170px;border-radius:10px;border:1.5px solid var(--line)">`;
+        if ($("slipr")) $("slipr").textContent = "✅ แนบสลิปเรียบร้อย พร้อมส่งแจ้งเตือนให้ร้าน";
+      } catch (err) {
+        console.error("Canvas slip error:", err);
+        toast("⚠️ ไม่สามารถประมวลผลไฟล์สลิปได้");
+      }
+    };
+    img.src = e.target.result;
+  };
+  reader.readAsDataURL(file);
+}
+
+async function sendWebhookNotification(orderObj) {
+  const url = (CFG.webhook || "").trim();
+  if (!url) return;
+  try {
+    await fetch(url, {
+      method: "POST",
+      headers: { "Content-Type": "application/json" },
+      body: JSON.stringify({
+        content: `🔔 **มีออเดอร์ใหม่จากร้าน Nokrakgay (${orderObj.orderNo})**\n` +
+                 `• ชื่อ: ${orderObj.name}\n` +
+                 `• ติดต่อ (${orderObj.ch}): ${orderObj.contact}\n` +
+                 `• บัญชี/แท็ก: ${orderObj.tag}\n` +
+                 `• รายการ: ${orderObj.summaryLine}\n` +
+                 `• ยอดรวม: ${fmt(orderObj.total)} บาท\n` +
+                 `• สถานะสลิป: ${orderObj.hasSlip ? "แนบสลิปแล้ว" : "ยังไม่ได้แนบสลิป"}`
+      })
+    });
+  } catch (e) {
+    console.error("Webhook error:", e);
+  }
+}
+
+async function submitOrderWithSlip(orderNo, totalAmount) {
+  const items = cartItems();
+  const isAppOrder = items.every((x) => x.isApp);
+  const effectiveTag = isAppOrder ? "แอด Facebook: Cxllmq Pxtrqck" : cust.tag.trim();
+  const newOrder = {
+    orderNo,
+    time: new Date().toLocaleString("th-TH"),
+    name: cust.name.trim(),
+    ch: cust.ch,
+    contact: cust.contact.trim(),
+    tag: effectiveTag,
+    items: items.map((x) => ({ n: x.n, qty: x.qty, sub: x.sub })),
+    summaryLine: items.map((x) => `${x.n} x${x.qty}`).join(", "),
+    total: totalAmount,
+    hasSlip: !!slipDataUrl,
+    slipUrl: slipDataUrl || "",
+    slipName: slipFileName || "",
+    status: "รอตรวจสอบ"
+  };
+
+  CFG.orders = [newOrder, ...(CFG.orders || [])].slice(0, 50);
+  persistLocal();
+  if (!isAdmin) {
+    lastSeenOrderCount = Math.max(0, CFG.orders.length - 1);
+  }
+
+  try {
+    const tx = $("tx");
+    if (tx) {
+      tx.select();
+      try { document.execCommand("copy"); } catch (_) {}
+    }
+  } catch (_) {}
+
+  if (window.cloudSync && window.cloudSync.ready) {
+    await window.cloudSync.save(CFG);
+  }
+  await sendWebhookNotification(newOrder);
+
+  $("mb").innerHTML = `<div class="ok">✅</div>
+    <h3 style="justify-content:center">ส่งออเดอร์เรียบร้อย!</h3>
+    <p style="text-align:center;font-size:14px">
+      เลขที่ออเดอร์: <b>${esc(orderNo)}</b><br>
+      ${newOrder.hasSlip ? "📎 แนบสลิปและส่งแจ้งเตือนให้ทางร้านแล้วจ้า" : "⚠️ คุณยังไม่ได้แนบสลิป สามารถแนบสลิปส่งให้ร้านเพิ่มเติมได้จ้า"}
+    </p>
+    <button class="btn" style="width:100%" onclick="finishOrder()">ตกลง</button>`;
+  updateNotifBadge();
+}
+
+function finishOrder() {
+  cart = {};
+  cust = { name: "", ch: "LINE", contact: "", tag: "" };
+  slipDataUrl = "";
+  slipFileName = "";
+  closeM();
+  tabs();
+  grid();
+  sum();
+}
+
+function show() {
+  const m = $("m");
+  if (m) m.classList.add("show");
+}
+
+function closeM() {
+  const m = $("m");
+  if (m) m.classList.remove("show");
+}
+
+$("m").addEventListener("click", (e) => { if (e.target.id === "m") closeM(); });
+
+// ==========================================
+// ระบบแอดมิน & การแจ้งเตือนออเดอร์/สลิป
+// ==========================================
+
+function adminEntry() {
+  if (isAdmin) {
+    lastSeenOrderCount = (CFG.orders || []).length;
+    updateNotifBadge();
+    openAdminPanel();
+    return;
+  }
+  $("mb").innerHTML = `
+    <h3>🔐 เข้าสู่ระบบแอดมิน</h3>
+    <div class="fm">
+      <input type="password" id="ad-pass-in" placeholder="กรอกรหัสผ่านแอดมิน..." onkeydown="if(event.key==='Enter')checkAdminPass()">
+    </div>
+    <div style="display:flex;gap:8px;margin-top:12px">
+      <button class="btn g" onclick="closeM()">ยกเลิก</button>
+      <button class="btn" style="flex:1" onclick="checkAdminPass()">เข้าสู่ระบบ</button>
+    </div>
+  `;
+  show();
+  setTimeout(() => $("ad-pass-in")?.focus(), 80);
+}
+
+function checkAdminPass() {
+  if ($("ad-pass-in")?.value === (CFG.pass || "100950")) {
+    isAdmin = true;
+    lastSeenOrderCount = (CFG.orders || []).length;
+    applyShopConfig();
+    grid();
+    toast("✅ เข้าสู่ระบบแอดมินสำเร็จ");
+    openAdminPanel();
+  } else {
+    toast("❌ รหัสผ่านไม่ถูกต้อง");
+  }
+}
+
+function logoutAdmin() {
+  isAdmin = false;
+  applyShopConfig();
+  grid();
+  closeM();
+  toast("🔒 ออกจากระบบแอดมินแล้ว");
+}
+
+function saveAdminData() {
+  CFG.customData = DATA;
+  persistLocal();
+  if (window.cloudSync && window.cloudSync.ready) {
+    window.cloudSync.save(CFG);
+  }
+  applyShopConfig();
+  tabs();
+  grid();
+  sum();
+}
+
+function openAdminPanel() {
+  lastSeenOrderCount = (CFG.orders || []).length;
+  updateNotifBadge();
+  renderAdminPanel();
+  show();
+}
+
+function renderAdminPanel() {
+  const ordCount = (CFG.orders || []).length;
+  $("mb").innerHTML = `
+    <h3>
+      <span>⚙️ หลังบ้าน Nokrakgay</span>
+      <button class="btn r sm-btn" onclick="logoutAdmin()">ออกจากระบบ</button>
+    </h3>
+    <div class="tabs-ad">
+      <button class="${adminPanelTab === "orders" ? "act" : ""}" onclick="adminPanelTab='orders';renderAdminPanel()">🔔 ออเดอร์/สลิป (${ordCount})</button>
+      <button class="${adminPanelTab === "items" ? "act" : ""}" onclick="adminPanelTab='items';renderAdminPanel()">📦 สินค้า</button>
+      <button class="${adminPanelTab === "settings" ? "act" : ""}" onclick="adminPanelTab='settings';renderAdminPanel()">🏪 ตั้งค่าร้าน</button>
+    </div>
+    <div id="ad-body"></div>
+    <div style="display:flex;gap:8px;margin-top:14px;border-top:1px solid var(--line);padding-top:10px">
+      <button class="btn g" style="width:100%" onclick="closeM()">ปิดหน้าต่าง</button>
+    </div>
+  `;
+
+  if (adminPanelTab === "orders") renderAdminOrdersTab();
+  else if (adminPanelTab === "items") renderAdminItemsTab();
+  else renderAdminSettingsTab();
+}
+
+function renderAdminOrdersTab() {
+  const orders = CFG.orders || [];
+  if (!orders.length) {
+    $("ad-body").innerHTML = `<div style="text-align:center;color:var(--mut);padding:24px">ยังไม่มีออเดอร์หรือสลิปที่ส่งเข้ามาจ้า</div>`;
+    return;
+  }
+
+  $("ad-body").innerHTML = `
+    <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:8px">
+      <span style="font-size:12px;color:var(--mut)">แจ้งเตือนออเดอร์และสลิปแบบเรียลไทม์</span>
+      <button class="btn r sm-btn" onclick="clearAllOrders()">ล้างประวัติ</button>
+    </div>
+    <div style="max-height:46vh;overflow-y:auto">
+      ${orders.map((o, idx) => `
+        <div class="ad-card">
+          <div class="ad-row" style="justify-content:space-between">
+            <b>#${esc(o.orderNo)} · ${esc(o.name)}</b>
+            <span style="font-size:11px;color:var(--mut)">${esc(o.time)}</span>
+          </div>
+          <div style="font-size:12px">
+            ติดต่อ (${esc(o.ch)}): <b>${esc(o.contact)}</b> · บัญชี/แท็ก: <b>${esc(o.tag)}</b>
+          </div>
+          <div style="font-size:12px;color:var(--mut)">รายการ: ${esc(o.summaryLine)}</div>
+          <div class="ad-row" style="justify-content:space-between">
+            <b style="color:var(--pri)">ยอดรวม: ${fmt(o.total)} ฿</b>
+            <span style="font-size:12px;font-weight:700;color:${o.status === "ยืนยันสลิปแล้ว" ? "#2e7d32" : "#ff9800"}">${esc(o.status || "รอตรวจสอบ")}</span>
+          </div>
+          ${o.slipUrl ? `<div><img src="${o.slipUrl}" alt="สลิป" style="max-width:100%;max-height:180px;border-radius:10px;border:1px solid var(--line)"></div>` : `<div style="font-size:12px;color:#B71C1C">⚠️ ไม่ได้แนบสลิป</div>`}
+          <div class="ad-row" style="justify-content:flex-end">
+            <button class="btn sm-btn" style="background:#2e7d32" onclick="markOrderVerified(${idx})">✅ ยืนยันสลิปแล้ว</button>
+            <button class="btn r sm-btn" onclick="deleteOrder(${idx})">ลบ</button>
+          </div>
+        </div>
+      `).join("")}
+    </div>
+  `;
+}
+
+function markOrderVerified(idx) {
+  if (!CFG.orders[idx]) return;
+  CFG.orders[idx].status = "ยืนยันสลิปแล้ว";
+  saveAdminData();
+  renderAdminOrdersTab();
+  toast("✅ ยืนยันสลิปออเดอร์แล้ว");
+}
+
+function deleteOrder(idx) {
+  CFG.orders.splice(idx, 1);
+  lastSeenOrderCount = CFG.orders.length;
+  saveAdminData();
+  renderAdminPanel();
+  toast("🗑️ ลบรายการออเดอร์แล้ว");
+}
+
+function clearAllOrders() {
+  CFG.orders = [];
+  lastSeenOrderCount = 0;
+  saveAdminData();
+  renderAdminPanel();
+  toast("🧹 ล้างประวัติออเดอร์ทั้งหมดแล้ว");
+}
+
+function renderAdminItemsTab() {
+  const allCats = Object.values(SECTIONS).flatMap((s) => s.tabs);
+  if (!DATA[adminCatTab]) DATA[adminCatTab] = [];
+  const filtered = DATA[adminCatTab]
+    .map((x, idx) => ({ ...x, idx }))
+    .filter((x) => !adminSearch.trim() || x.n.toLowerCase().includes(adminSearch.toLowerCase()));
+
+  $("ad-body").innerHTML = `
+    <div style="display:flex;gap:6px;margin-bottom:8px">
+      <select style="flex:1;padding:8px;border-radius:10px;border:2px solid var(--line);background:var(--bg);color:var(--ink);font:inherit;font-weight:700" onchange="adminCatTab=this.value;adminSearch='';renderAdminItemsTab()">
+        ${allCats.map(([k, label]) => `<option value="${k}" ${k === adminCatTab ? "selected" : ""}>${label} (${(DATA[k] || []).length})</option>`).join("")}
+      </select>
+      <button class="btn sm-btn" onclick="openAddNewItemModal()">+ เพิ่มสินค้า</button>
+    </div>
+    <input type="search" placeholder="🔍 ค้นหาสินค้า..." value="${esc(adminSearch)}" oninput="adminSearch=this.value;renderAdminItemsList()" style="width:100%;padding:8px 10px;border-radius:10px;border:2px solid var(--line);background:var(--bg);color:var(--ink);font:inherit;margin-bottom:8px">
+    <div id="ad-items-list" style="max-height:40vh;overflow-y:auto"></div>
+  `;
+  renderAdminItemsList();
+}
+
+function renderAdminItemsList() {
+  const filtered = (DATA[adminCatTab] || [])
+    .map((x, idx) => ({ ...x, idx }))
+    .filter((x) => !adminSearch.trim() || x.n.toLowerCase().includes(adminSearch.toLowerCase()));
+
+  if (!filtered.length) {
+    $("ad-items-list").innerHTML = `<div style="text-align:center;color:var(--mut);padding:20px">ไม่พบสินค้า</div>`;
+    return;
+  }
+
+  $("ad-items-list").innerHTML = filtered.map((x) => `
+    <div class="ad-card">
+      <div class="ad-row" style="justify-content:space-between">
+        <div style="display:flex;align-items:center;gap:8px;font-weight:700">
+          <span style="font-size:20px">${ic(x)}</span>
+          <div>
+            <div>${esc(x.n)} ${x.oos ? '<span style="background:#B71C1C;color:#fff;font-size:10px;padding:1px 6px;border-radius:6px">หมด</span>' : ""}</div>
+            <div style="font-size:12px;color:var(--mut)">ราคา: ${fmt(x.p)} ฿${hasStock(x) ? ` · เหลือ ${fmt(x.stock)}` : ""}</div>
+          </div>
+        </div>
+        <div style="display:flex;gap:4px">
+          <button class="btn ${x.oos ? "g" : "r"} sm-btn" onclick="toggleItemOOS('${adminCatTab}', ${x.idx})">${x.oos ? "เปิดขาย" : "หมด"}</button>
+          <button class="btn w sm-btn" onclick="openEditItemModal('${adminCatTab}', ${x.idx})">แก้ไข</button>
+          <button class="btn r sm-btn" onclick="deleteItemFromPanel('${adminCatTab}', ${x.idx})">ลบ</button>
+        </div>
+      </div>
+    </div>
+  `).join("");
+}
+
+function toggleItemOOS(cat, idx) {
+  if (!DATA[cat][idx]) return;
+  DATA[cat][idx].oos = !DATA[cat][idx].oos;
+  if (DATA[cat][idx].oos) delete cart[key(cat, idx)];
+  saveAdminData();
+  renderAdminItemsList();
+}
+
+function deleteItemFromPanel(cat, idx) {
+  DATA[cat].splice(idx, 1);
+  cart = {};
+  saveAdminData();
+  renderAdminItemsList();
+  toast("🗑️ ลบสินค้าเรียบร้อย");
+}
+
+function openEditItemModal(cat, idx) {
+  const item = DATA[cat][idx];
+  if (!item) return;
+  $("mb").innerHTML = `
+    <h3>✏️ แก้ไขสินค้า</h3>
+    <div class="fm">
+      <label style="display:flex;align-items:center;gap:8px;cursor:pointer">
+        <input type="checkbox" id="ei-oos" ${item.oos ? "checked" : ""} style="width:18px;height:18px">
+        <span>❌ สินค้าหมด</span>
+      </label>
+      <label>ชื่อสินค้า</label>
+      <input id="ei-name" value="${esc(item.n)}">
+      <div style="display:flex;gap:8px">
+        <div style="flex:1">
+          <label>อีโมจิไอคอน</label>
+          <input id="ei-icon" value="${esc(item.i || "📦")}" style="width:100%">
+        </div>
+        <div style="flex:1">
+          <label>ราคา (บาท)</label>
+          <input id="ei-price" type="number" step="0.1" value="${item.p}" style="width:100%">
+        </div>
+      </div>
+      <label>🔒 เลเวลขั้นต่ำที่ซื้อได้ (เว้นว่าง = ไม่จำกัด)</label>
+      <input id="ei-minlv" type="number" min="0" step="1" inputmode="numeric" value="${item.minLv || ""}" placeholder="เช่น 40">
+      <label>📦 จำนวนคงเหลือ (เว้นว่าง = ไม่แสดงคำว่าเหลือ)</label>
+      <input id="ei-stock" type="number" min="0" step="1" inputmode="numeric" value="${hasStock(item) ? item.stock : ""}" placeholder="เช่น 20">
+      <label>ป้ายกำกับ (ถ้ามี)</label>
+      <input id="ei-tag" value="${esc(item.tag || "")}">
+    </div>
+    <div style="display:flex;gap:8px;margin-top:12px">
+      <button class="btn g" onclick="openAdminPanel()">ย้อนกลับ</button>
+      <button class="btn" style="flex:1" onclick="saveSingleItem('${cat}', ${idx})">💾 บันทึก</button>
+    </div>
+  `;
+}
+
+function saveSingleItem(cat, idx) {
+  const n = $("ei-name").value.trim();
+  if (!n) {
+    toast("⚠️ กรุณากรอกชื่อสินค้า");
+    return;
+  }
+  const oos = $("ei-oos").checked;
+  if (oos) delete cart[key(cat, idx)];
+  DATA[cat][idx] = {
+    ...DATA[cat][idx],
+    n,
+    i: $("ei-icon").value.trim() || "📦",
+    p: parseFloat($("ei-price").value) || 0,
+    tag: $("ei-tag").value.trim(),
+    oos
+  };
+  const lvRaw = parseInt($("ei-minlv").value, 10);
+  if (lvRaw > 0) DATA[cat][idx].minLv = lvRaw;
+  else delete DATA[cat][idx].minLv;
+  const stkRaw = $("ei-stock").value.trim();
+  if (stkRaw === "" || isNaN(parseInt(stkRaw, 10))) delete DATA[cat][idx].stock;
+  else DATA[cat][idx].stock = Math.max(0, parseInt(stkRaw, 10));
+  if (hasStock(DATA[cat][idx]) && DATA[cat][idx].stock <= 0) delete cart[key(cat, idx)];
+  saveAdminData();
+  toast("✅ บันทึกการแก้ไขสินค้าแล้ว");
+  openAdminPanel();
+}
+
+function openAddNewItemModal() {
+  $("mb").innerHTML = `
+    <h3>➕ เพิ่มสินค้าใหม่</h3>
+    <div class="fm">
+      <label>ชื่อสินค้า *</label>
+      <input id="ni-name" placeholder="ชื่อสินค้า">
+      <div style="display:flex;gap:8px">
+        <div style="flex:1">
+          <label>อีโมจิไอคอน</label>
+          <input id="ni-icon" value="🍓" style="width:100%">
+        </div>
+        <div style="flex:1">
+          <label>ราคา (บาท)</label>
+          <input id="ni-price" type="number" step="0.1" value="25" style="width:100%">
+        </div>
+      </div>
+      <label>📦 จำนวนคงเหลือ (เว้นว่างได้)</label>
+      <input id="ni-stock" type="number" min="0" step="1" inputmode="numeric" placeholder="เช่น 20">
+      <label>ป้ายกำกับ (ถ้ามี)</label>
+      <input id="ni-tag" placeholder="เช่น 30 วัน หาร 4">
+    </div>
+    <div style="display:flex;gap:8px;margin-top:12px">
+      <button class="btn g" onclick="openAdminPanel()">ย้อนกลับ</button>
+      <button class="btn" style="flex:1" onclick="confirmAddNewItem()">เพิ่มสินค้า</button>
+    </div>
+  `;
+}
+
+function confirmAddNewItem() {
+  const n = $("ni-name").value.trim();
+  if (!n) {
+    toast("⚠️ กรุณากรอกชื่อสินค้า");
+    return;
+  }
+  if (!DATA[adminCatTab]) DATA[adminCatTab] = [];
+  DATA[adminCatTab].unshift({
+    n,
+    i: $("ni-icon").value.trim() || "📦",
+    p: parseFloat($("ni-price").value) || 0,
+    tag: $("ni-tag").value.trim(),
+    l: 0,
+    oos: false,
+    ...(($("ni-stock").value.trim() !== "" && !isNaN(parseInt($("ni-stock").value, 10))) ? { stock: Math.max(0, parseInt($("ni-stock").value, 10)) } : {})
+  });
+  saveAdminData();
+  toast("✅ เพิ่มสินค้าเรียบร้อย");
+  openAdminPanel();
+}
+
+function renderAdminSettingsTab() {
+  $("ad-body").innerHTML = `
+    <div class="fm">
+      <label style="display:flex;align-items:center;gap:8px;cursor:pointer;background:var(--bg);padding:10px;border-radius:10px;border:1.5px solid var(--line)">
+        <input type="checkbox" id="set-open" ${CFG.open === false ? "" : "checked"} style="width:18px;height:18px">
+        <span>🟢 เปิดรับออเดอร์หน้าร้าน (ติ๊กออกเพื่อปิดรับออเดอร์ทันที)</span>
+      </label>
+      <label>💳 หมายเลขพร้อมเพย์ (แก้ไขไม่ได้)</label>
+      <input value="${LOCKED_PROMPTPAY}" readonly>
+      <label>📢 ข้อความแถบประกาศ</label>
+      <input id="set-news" value="${esc(CFG.news || "📢 ใส่ใจทุกออเดอร์จ้า")}">
+      <label>🎵 ลิงก์เพลงประกอบร้าน (MP3 / ลิงก์ไฟล์เสียง)</label>
+      <input id="set-music" value="${esc(CFG.musicUrl || "")}" placeholder="https://example.com/song.mp3">
+      <label>🔔 ลิงก์ Webhook แจ้งเตือนเมื่อมีสลิป/ออเดอร์</label>
+      <input id="set-webhook" value="${esc(CFG.webhook || "")}" placeholder="https://discord.com/api/webhooks/...">
+      <label>🔑 รหัสผ่านแอดมิน</label>
+      <input id="set-pass" value="${esc(CFG.pass || "100950")}">
+    </div>
+    <div style="display:flex;gap:8px;margin-top:10px">
+      <button class="btn g sm-btn" onclick="resetStoreDefault()">รีเซ็ตสินค้า</button>
+      <button class="btn" style="flex:1" onclick="saveStoreSettings()">💾 บันทึกการตั้งค่า</button>
+    </div>
+  `;
+}
+
+function saveStoreSettings() {
+  CFG.open = $("set-open").checked;
+  CFG.news = $("set-news").value.trim() || "📢 ใส่ใจทุกออเดอร์จ้า";
+  CFG.musicUrl = $("set-music").value.trim();
+  CFG.webhook = $("set-webhook").value.trim();
+  CFG.pass = $("set-pass").value.trim() || "100950";
+  syncBackgroundMusic();
+  saveAdminData();
+  toast(CFG.open ? "✅ เปิดรับออเดอร์และบันทึกการตั้งค่าแล้ว" : "⛔ ปิดรับออเดอร์และบันทึกการตั้งค่าแล้ว");
+}
+
+function resetStoreDefault() {
+  DATA = JSON.parse(JSON.stringify(DEFAULT_DATA));
+  CFG.customData = null;
+  cart = {};
+  saveAdminData();
+  toast("🔄 รีเซ็ตข้อมูลสินค้ากลับเป็นค่าเริ่มต้นแล้ว");
+  renderAdminItemsTab();
+}
+
+function toggleTheme() {
+  const d = document.documentElement;
+  const isDark = d.dataset.theme ? d.dataset.theme === "dark" : window.matchMedia("(prefers-color-scheme: dark)").matches;
+  d.dataset.theme = isDark ? "light" : "dark";
+}
+
+window.addEventListener("scroll", () => {
+  const adb = $("adb");
+  if (!adb) return;
+  adb.classList.toggle("hide-top", window.scrollY > 15);
+}, { passive: true });
+
+applyShopConfig();
+syncBackgroundMusic();
+tabs();
+render();
+sum();
+</script>
+</body>
+</html>
